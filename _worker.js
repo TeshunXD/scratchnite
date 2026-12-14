@@ -1,8 +1,8 @@
 const shell = `<!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Breakwater • Midnight Run</title>
-<link rel="stylesheet" href="/game.css">
-<script defer src="/game.js"></script></head>
+<title>Webnite</title>
+<link rel="stylesheet" href="/game.css?v=next-01">
+<script defer src="/game.js?v=next-01"></script></head>
 <body><div id="ui"></div><div id="hud"></div></body></html>`
 
 export default {
@@ -10,7 +10,7 @@ export default {
     const path = new URL(request.url).pathname
     if (path !== '/' && path !== '/play') return env.ASSETS.fetch(request)
     return new Response(request.method === 'HEAD' ? null : shell, {
-      headers: {'Content-Type': 'text/html; charset=utf-8'}
+      headers: {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache'}
     })
   }
 }
