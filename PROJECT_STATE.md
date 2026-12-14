@@ -1,3 +1,7 @@
+## Operation Ascension · Next 09
+
+Gameplay commit 11f1316a6173e5be3b98b210f5501a6bd62e9647 on ascension/next-09, based on efe38c54eee2ecbc4416cfe237b6db44c02ae934. Fast-forwarded both mainlines. Changed game.js, _worker.js, src/{navigation,spatial,diagnostics}.js and tests/{stairs.cjs,ai.py,render.py}. Roll back by reverting the gameplay commit, keeping history.
+
 ## Operation Ascension · Next 08
 
 Gameplay commit 1499d73493f63ac97da93918e512879b1ed0f644, based on 123f189. Changed game.js, game.css, _worker.js, src/navigation.js, tests/ai.py and tests/render.py. Release branch ascension/next-08. Both mainlines fast-forwarded. For rollback revert the gameplay commit via a new commit and verify the next-07 asset references.

@@ -1,3 +1,7 @@
+## Operation Ascension · Next 09
+
+Bots can seek real pickups and supply boxes before depletion. Stair routing and progress recovery have synthetic coverage. The existing Courier design now uses skeletal deformation and blended motion. Browser coverage includes a second match and simulated controller input.
+
 ## Operation Ascension · Next 08
 
 Next 08 adds local route planning for loot and storm movement, spectator follow with obstruction probes, and reproducible tests. Full multi-level pathfinding and imported character rigs remain pending.

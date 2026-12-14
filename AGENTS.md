@@ -1,3 +1,7 @@
+## Operation Ascension · Next 09
+
+Recheck both remote heads before publishing. Run the stair, seeded AI and browser tests below (see TEST_RESULTS.md). Compare both Worker routes and all five asset hashes. Keep test instrumentation out of production.
+
 ## Operation Ascension · Next 08
 
 Next 08 used isolated Athena and Sentinel worktrees. Recheck both branch tips, run both tests, compare deployed hashes, and keep navigation loaded before game.js.

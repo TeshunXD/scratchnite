@@ -1,3 +1,7 @@
+## Operation Ascension · Next 09
+
+Verify real building routes across more seeds and inspect depleted bots under storm pressure. Capture controller and GPU data with /?diagnostics on physical hardware. Next visual milestone is a detailed original rigged asset and broader animation coverage.
+
 ## Operation Ascension · Next 08
 
 Production / and /play served next-08. All three asset hashes matched 1499d73. Chromium reached waiting island with live responses transported via curl after direct browser ERR_EMPTY_RESPONSE. Test multi-floor navigation, sustained unarmed recovery, spectator switching and consecutive games before expanding animation. Preserve local progress and practice reset.

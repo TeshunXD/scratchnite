@@ -1,3 +1,7 @@
+## Operation Ascension · Next 09
+
+Worker loads navigation, spatial index and diagnostics before game.js. Navigation separates overlapping elevations and tracks stair transitions. Static collider queries use spatial buckets. Characters use GPU skinning with weighted joints. The optional diagnostics panel reports local device data.
+
 ## Operation Ascension · Next 08
 
 Worker loads src/navigation.js before game.js. A match-scoped collider index supports bounded A* with direct-path checks, per-tick search budget, waypoint smoothing and progress recovery. Simulation owns movement. Spectating keeps the round alive, locks placement on elimination and offers Enter or gamepad south to finish, arrows or bumpers to switch. Final ring contracts to zero to prevent indefinite draws.

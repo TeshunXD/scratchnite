@@ -1,3 +1,10 @@
+## Operation Ascension · Next 09
+
+Passed node tests/stairs.cjs for mirrored stairs, return, lower level and recovery.
+Passed python tests/ai.py --seconds 90 across seeds 7, 31 and 97 in both Solo modes with observer health restored. All 90 bots landed and acquired gear. Zero tracked eight-second unarmed stalls. Four depleted, one rearmed.
+python tests/ai.py --natural --seconds 300 --seeds 7 --sizes 4 resolved at 176s and 172s in Build and Zero Build with placements 3 and 4. All 15 bots armed in each.
+Passed python tests/render.py with Chromium SwiftShader WebGL2 at 640x360. Sampled frames between fixed tick batches. Observed defeat, replay, simulated gamepad map isolation, building toggle, jump, forced victory and lobby return. Warmup sample 186 draw calls. No hardware performance claim.
+
 ## Operation Ascension · Next 08
 
 Run with Python Playwright and CHROME pointing to Chromium. No physical controller test.
