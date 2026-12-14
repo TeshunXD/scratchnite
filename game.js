@@ -8269,18 +8269,132 @@ void main() {
         p(Z, c, -.115, .223, .08, .08), p(Z, B === "Heal" ? 15807573 : d, -.096, .169, .083, .083), p(Z, r, .107, .033, .056, .056), p(Z, h, .13, .014, .038, .038), p(Z, c, -.025, .023, .086, .086);
     } let N = b("Blueprint"); N.rotation.x = -.81, p(N, r, -.114, .228, .16, .026), p(N, 1478143, -.097, .194, .145, .028); for (let B = -2; B <= 2; B++)
         p(N, d, B * .038, .005, .143, .03); let V = null; t.userData.prop = B => S.get(B)?.clone(), t.userData.equip = B => { V = S.has(B) ? B : null, T.visible = !!V; for (let [Z, D] of S)
-        D.visible = Z === V; I.visible = !1; }, t.userData.equip(null); t.userData.muzzle = () => { const gun=C.get(V); return gun&&T.visible ? T.localToWorld(new F(0,0,gun.size+.075)) : null; }; let ne = new F(0, -1, 0), H = new F, ee = new F, $ = new F; function me({ s: B, arm: Z, elbow: D }, A, P, W) { H.set(A, P, W).applyQuaternion(T.quaternion).add(T.position).sub(Z.position); let k = Br.clamp(H.length(), .055, .613); H.normalize(), ee.set(.75 * B, -1, -.28), ee.addScaledVector(H, -ee.dot(H)).normalize(); let se = (.292 ** 2 - .324 ** 2 + k ** 2) / (2 * k); $.copy(H).multiplyScalar(se).addScaledVector(ee, Math.sqrt(Math.max(0, .292 ** 2 - se ** 2))), H.multiplyScalar(k).sub($), Z.quaternion.setFromUnitVectors(ne, $.normalize()), D.quaternion.copy(Z.quaternion).invert().multiply(K.setFromUnitVectors(ne, H.normalize())); } let K = new an; for (let [B, Z] of m) {
-        if (!Z.position.length)
-            continue;
-        let D = new mt;
-        for (let P of ["position", "normal", "color"])
-            D.setAttribute(P, new rt(Z[P], 3));
-        let A = new tt(D, f);
-        A.castShadow = !e, B.add(A);
-    } return t.userData.pose = (B, Z = "idle", D = 0, A = {}) => { let P = Z === "dance", W = Z === "jump" || Z === "glide" || Z === "freefall", k = Z === "glide", dive = Z === "freefall", se = Z === "crouch", ve = Z === "swim", { pitch: fe = 0, aim: Q = Z === "aim" ? 1 : 0, fire: le = Z === "fire" ? 1 : 0, reload: he = 0, swing: L = 0, strafe: Ge = 0, backward: ye = 0 } = A, Oe = C.get(V), be = V === "Tool", Ke = W || P ? 0 : Math.min(1, D), Ie = Math.sin(B * 2.6), U = Math.sin(B * 10), E = Math.sin(B * 8), Y = Math.max(Q, Math.min(1, le * 4)), ce = Math.sin(Math.PI * he), de = Math.sin(L * Math.PI); u.position.y = .95 + .008 * Ie + .034 * Ke * Math.abs(U) - (se ? .28 : 0) - (P ? .07 + .064 * E : 0), u.rotation.y = P ? .5 * E : Ke * .11 * U, w.rotation.set(dive ? 1.08 : se ? .38 : ve ? .79 : Ke * .2, P ? .36 * E : be ? de * .65 : -.11 * Ke * U, P ? .2 * E : .016 * Ie - .14 * Ge), M.rotation.y = V ? -w.rotation.y : .14 * Math.sin(B * 1.33), M.rotation.x = -.6 * w.rotation.x + .033 * Ie - .58 * fe, g.rotation.x = .28 + Ke * .76 + .12 * Math.sin(5 * B), g.rotation.z = .16 * Math.cos(4 * B), T.visible = !!V && !k && !dive && !P && !ve, I.visible = !1, Oe ? (T.position.set(-.163 + .066 * Y, .294 + .142 * Y + .016 * U * Ke, .246 - .052 * le), T.rotation.set(-fe - w.rotation.x + .22 * (1 - Y) - le * .12 - ce * .93, -.63 * (1 - Y) - w.rotation.y - u.rotation.y, -.76 * ce, "YXZ"), le > 0 && (I.visible = !0, I.material.color.set(Oe.tint), I.position.set(0, 0, Oe.size + .075), I.scale.set(le, le, le * 2), I.rotation.z = B * 31)) : be ? (T.position.set(-.18 + .19 * de, .27 + .19 * de, .36), T.rotation.set(.78 + 1.6 * de * Math.cos(Math.PI * L), -.25, -.43)) : (T.position.set(-.06, .294 + .018 * Ie, .36), T.rotation.set(0, .27, 0)); for (let re of y) {
+        D.visible = Z === V; I.visible = !1; }, t.userData.equip(null); t.userData.muzzle = () => { const gun=C.get(V); return gun&&T.visible ? T.localToWorld(new F(0,0,gun.size+.075)) : null; }; let ne = new F(0, -1, 0), H = new F, ee = new F, $ = new F; function me({ s: B, arm: Z, elbow: D }, A, P, W) { H.set(A, P, W).applyQuaternion(T.quaternion).add(T.position).sub(Z.position); let k = Br.clamp(H.length(), .055, .613); H.normalize(), ee.set(.75 * B, -1, -.28), ee.addScaledVector(H, -ee.dot(H)).normalize(); let se = (.292 ** 2 - .324 ** 2 + k ** 2) / (2 * k); $.copy(H).multiplyScalar(se).addScaledVector(ee, Math.sqrt(Math.max(0, .292 ** 2 - se ** 2))), H.multiplyScalar(k).sub($), Z.quaternion.setFromUnitVectors(ne, $.normalize()), D.quaternion.copy(Z.quaternion).invert().multiply(K.setFromUnitVectors(ne, H.normalize())); } let K = new an;
+    // The bundled renderer includes skinning shaders but no skeleton constructor.
+    // Bake the suit in bind space and upload one RGBA32F row per joint.
+    const bones = [u,w,M,g];
+    const seams = new Map([[w,[.1,.31,.87]],[g,[-.12,0,.86]]]);
+    for (const {hip,knee,foot,arm,elbow} of y) {
+        bones.push(hip,knee,arm,elbow);
+        seams.set(hip,[-.13,.035,.62]);
+        seams.set(knee,[-.085,.028,.45]);
+        seams.set(arm,[-.12,.067,.36]);
+        seams.set(elbow,[-.09,.035,.5]);
+        if (foot !== knee) bones.push(foot);
+    }
+    t.updateMatrixWorld(true);
+    const inverseBind = bones.map(bone => bone.matrixWorld.clone().invert());
+    const attributes = {position:[],normal:[],color:[],skinIndex:[],skinWeight:[]};
+    const point = new F();
+    bones.forEach((bone,index) => {
+        bone.isBone = true;
+        const data = m.get(bone);
+        const parent = bones.indexOf(bone.parent);
+        const seam = seams.get(bone);
+        for (let j=0;j<data.position.length;j+=3) {
+            const localY = data.position[j+1];
+            const blend = seam ? seam[2]*Br.smoothstep(localY,seam[0],seam[1]) : 0;
+            point.fromArray(data.position,j).applyMatrix4(bone.matrixWorld);
+            attributes.position.push(point.x,point.y,point.z);
+            attributes.normal.push(data.normal[j],data.normal[j+1],data.normal[j+2]);
+            attributes.color.push(data.color[j],data.color[j+1],data.color[j+2]);
+            attributes.skinIndex.push(index,Math.max(parent,0),0,0);
+            attributes.skinWeight.push(1-blend,blend,0,0);
+        }
+        m.delete(bone);
+    });
+    const suit = new mt();
+    for (const [name,values] of Object.entries(attributes))
+        suit.setAttribute(name,new rt(values,name.startsWith("skin") ? 4 : 3));
+    suit.computeBoundingSphere();
+    suit.boundingSphere.radius = 1.65;
+    const skin = new tt(suit,f);
+    const matrix = t.matrix.clone(), rootInverse = t.matrix.clone();
+    const palette = new Float32Array(16*bones.length);
+    const boneTexture = new Oo(palette,4,bones.length,1023,1015);
+    skin.isSkinnedMesh = true;
+    skin.bindMatrix = t.matrix.clone();
+    skin.bindMatrixInverse = t.matrix.clone();
+    skin.castShadow = !e;
+    skin.skeleton = {
+        bones, boneTexture, boneInverses:inverseBind,
+        update() {
+            rootInverse.copy(t.matrixWorld).invert();
+            for (let j=0;j<bones.length;j++) {
+                matrix.multiplyMatrices(rootInverse,bones[j].matrixWorld)
+                    .multiply(inverseBind[j]).toArray(palette,j*16);
+            }
+            boneTexture.needsUpdate = true;
+        }
+    };
+    suit.addEventListener("dispose",()=>boneTexture.dispose());
+    t.add(skin);
+    // Keep rigid gear under the existing carry socket for previews and effects.
+    for (const [socket,data] of m) {
+        if (!data.position.length) continue;
+        const geometry = new mt();
+        for (const name of ["position","normal","color"])
+            geometry.setAttribute(name,new rt(data[name],3));
+        const item = new tt(geometry,f);
+        item.castShadow = !e;
+        socket.add(item);
+    }
+    m.clear();
+    let phase = 0;
+    const samplePose = (B, Z = "idle", D = 0, A = {}) => { let P = Z === "dance", W = Z === "jump" || Z === "glide" || Z === "freefall", k = Z === "glide", dive = Z === "freefall", se = Z === "crouch", ve = Z === "swim", { pitch: fe = 0, aim: Q = Z === "aim" ? 1 : 0, fire: le = Z === "fire" ? 1 : 0, reload: he = 0, swing: L = 0, strafe: Ge = 0, backward: ye = 0 } = A, Oe = C.get(V), be = V === "Tool", Ke = W || P ? 0 : Math.min(1, D), Ie = Math.sin(B * 2.6), U = Math.sin(phase), E = Math.sin(B * 8), Y = Math.max(Q, Math.min(1, le * 4)), ce = Math.sin(Math.PI * he), de = Math.sin(L * Math.PI); u.position.y = .95 + .008 * Ie + .034 * Ke * Math.abs(U) - (se ? .28 : 0) - (P ? .07 + .064 * E : 0), u.rotation.y = P ? .5 * E : Ke * .11 * U, w.rotation.set(dive ? 1.08 : se ? .38 : ve ? .79 : Ke * .2, P ? .36 * E : be ? de * .65 : -.11 * Ke * U, P ? .2 * E : .016 * Ie - .14 * Ge), M.rotation.y = V ? -w.rotation.y : .14 * Math.sin(B * 1.33), M.rotation.x = -.6 * w.rotation.x + .033 * Ie - .58 * fe, g.rotation.x = .28 + Ke * .76 + .12 * Math.sin(5 * B), g.rotation.z = .16 * Math.cos(4 * B), T.visible = !!V && !k && !dive && !P && !ve, I.visible = !1, Oe ? (T.position.set(-.163 + .066 * Y, .294 + .142 * Y + .016 * U * Ke, .246 - .052 * le), T.rotation.set(-fe - w.rotation.x + .22 * (1 - Y) - le * .12 - ce * .93, .65 * (1 - Y) - w.rotation.y - u.rotation.y, -.76 * ce, "YXZ"), le > 0 && (I.visible = !0, I.material.color.set(Oe.tint), I.position.set(0, 0, Oe.size + .075), I.scale.set(le, le, le * 2), I.rotation.z = B * 31)) : be ? (T.position.set(-.18 + .19 * de, .27 + .19 * de, .36), T.rotation.set(.78 + 1.6 * de * Math.cos(Math.PI * L), -.25, -.43)) : (T.position.set(-.06, .294 + .018 * Ie, .36), T.rotation.set(0, .27, 0));
+        if (T.visible) {
+            T.position.y -= .19*(1-draw);
+            T.rotation.x += .65*(1-draw);
+        }
+    for (let re of y) {
         let { s: oe, hip: ae, knee: Ce, foot: qe, arm: xe, elbow: Pe } = re, He = U * oe * Ke * (1 - 2 * ye) * (1 - .85 * Math.abs(Ge));
-        ae.rotation.z = oe * (P ? .27 : .106) + .49 * Ge * U * oe, ae.rotation.x = se ? -1 + He * .45 : dive ? -.64 + oe * .16 : W ? -.37 + oe * .3 : P ? -.33 - .21 * E : .78 * He - .056, Ce.rotation.x = se ? 1.67 : dive ? .98 : W ? .8 : P ? .69 + .42 * E : .105 + Ke * Math.max(0, oe * Math.cos(10 * B)) * .94, e || (qe.rotation.x = se ? -.67 : P ? -.34 : -.055), T.visible ? Oe ? oe < 0 ? me(re, 0, -.081, 0) : me(re, .049, -.075 - .17 * ce, .183 - .173 * ce) : be ? me(re, 0, oe * .122, 0) : me(re, oe * (V === "Blueprint" ? .143 : .08), -.04, 0) : (xe.rotation.set(dive ? -.76 : W ? -.34 : P ? -.66 : -He * .69 + .102, 0, oe * (k ? 2.55 : dive ? 1.42 : P ? 1.5 + .99 * oe * E : ve ? 1.55 : .182 + .036 * Ie)), Pe.rotation.set(k ? 0 : dive ? -.63 : P ? -.88 : -.29 - Ke * .55, 0, 0));
-    } }, t.userData.pose(0), t; }
+        ae.rotation.z = oe * (P ? .27 : .106) + .49 * Ge * U * oe, ae.rotation.x = se ? -1 + He * .45 : dive ? -.64 + oe * .16 : W ? -.37 + oe * .3 : P ? -.33 - .21 * E : .78 * He - .056, Ce.rotation.x = se ? 1.67 : dive ? .98 : W ? .8 : P ? .69 + .42 * E : .105 + Ke * Math.max(0, oe * Math.cos(phase)) * .94, e || (qe.rotation.x = se ? -.67 : P ? -.34 : -.055), T.visible ? Oe ? oe < 0 ? me(re, 0, -.081, 0) : me(re, .049, -.075 - .17 * ce, .183 - .173 * ce) : be ? me(re, 0, oe * .122, 0) : me(re, oe * (V === "Blueprint" ? .143 : .08), -.04, 0) : (xe.rotation.set(dive ? -.76 : W ? -.34 : P ? -.66 : -He * .69 + .102, 0, oe * (k ? 2.55 : dive ? 1.42 : P ? 1.5 + .99 * oe * E : ve ? 1.55 : .182 + .036 * Ie)), Pe.rotation.set(k ? 0 : dive ? -.63 : P ? -.88 : -.29 - Ke * .55, 0, 0));
+    } };
+    const joints = [...bones,T];
+    const previous = joints.map(joint=>joint.quaternion.clone());
+    const lastGrip = new F();
+    let lastTime, lastItem, airborne=false, landing=1, speed=0, draw=1;
+    t.userData.pose = (time,action="idle",motion=0,options={}) => {
+        const elapsed = time-lastTime;
+        const reset = !(elapsed>=0 && elapsed<.4);
+        const dt = reset ? 0 : elapsed;
+        const air = ["jump","glide","freefall"].includes(action);
+        if (airborne && !air && action!=="swim") landing=0;
+        if (reset || air) landing=1;
+        airborne=air;
+        lastTime=time;
+        landing=Math.min(1,landing+dt/.31);
+        const impact=Math.sin(Math.PI*landing)*(1-landing);
+        speed += (motion-speed)*(reset ? 1 : 1-Math.exp(-dt*14));
+        phase += dt*(5.4+Math.min(speed,1.35)*6.1);
+        for (let j=0;j<joints.length;j++) previous[j].copy(joints[j].quaternion);
+        lastGrip.copy(T.position);
+        const height=u.position.y;
+        if (V!==lastItem) draw=0;
+        lastItem=V;
+        draw = reset ? 1 : Math.min(1,draw+dt*6);
+        samplePose(time,action,speed,options);
+        u.position.y -= .22*impact;
+        w.rotation.x += .31*impact;
+        for (const {hip,knee,foot} of y) {
+            hip.rotation.x -= .72*impact;
+            knee.rotation.x += 1.44*impact;
+            if (foot!==knee) foot.rotation.x -= .72*impact;
+        }
+        if (reset) return;
+        const weight=1-Math.exp(-dt*22);
+        const gripWeight=options.fire ? 1 : 1-Math.exp(-dt*36);
+        u.position.y=height+(u.position.y-height)*weight;
+        T.position.lerp(lastGrip,1-gripWeight);
+        for (let j=0;j<joints.length;j++) {
+            const joint=joints[j];
+            const alpha=joint===T || joint.parent===w || joint.parent?.parent===w ? gripWeight : weight;
+            joint.quaternion.slerp(previous[j],1-alpha);
+        }
+    };
+    t.userData.pose(0);
+    return t;
+    }
     function Gu(i) {
         i.background = new Ne(1193077), i.fog = new Wi(1395364, .034);
         let e = 983, t = () => (e = e * 16807 % 2147483647) / 2147483647, n = new tt(new un(105, 48, 32), new Wt({ side: Dt, depthWrite: !1, vertexShader: `varying vec3 v;
@@ -9179,10 +9293,11 @@ void main() {
         function dropCombatLoot(entity){
             if(entity.boss){J({name:"Keycard"},entity.p);return;}
             if(entity===oe){for(const [index,item] of ye.entries())if(item.name!=="Empty")J({...item},entity.p.clone().add(Gt(index*.45,0,0)));return;}
-            const kit=Ja.find(item=>item.name===entity.weapon);if(kit)J({...kit,tier:0,ammo:entity.mag,reserve:entity.reserve},entity.p);
+            const kit=Ja.find(item=>item.name===entity.weapon);if(kit)J({...kit,tier:entity.tier||0,ammo:entity.mag,reserve:entity.reserve},entity.p);
         }
         function vn(O, _e, ue) { if(N==="warmup"||O.deploy!=="land"||O.hp<=0)return; let pe = Math.min(O.hp + O.shield, _e); O.hp -= Math.max(0, _e - O.shield), O.shield = Math.max(0, O.shield - _e); let Fe = O.p.clone().add(Gt(0, 1.15, 0)); h.hit(Fe, O.hp <= 0 ? "elimination" : O.shield > 0 ? "shield" : "hit"), O === oe && (ls = null, k = .45, ue && (ls = Math.atan2(ue.p.x - ae.x, ae.z - ue.p.z))), ue === oe && (Ge.damage += pe, se = "\xD7", cs.push({ point: Fe, amount: pe, until: x + .7, shield: O.shield > 0 }), ve = .38, O.hp <= 0 && Ge.kills++), O.hp <= 0 && (O.model.visible = O.shadow.visible = !1, re.push({ until: x + 4, text: ue ? ue.name + " eliminated " + O.name : O.name + " lost to the storm" }), dropCombatLoot(O), O.boss ? j("Warden down \xB7 Keycard dropped") : ue === oe && j("Elimination  +50 XP")); }
-        function Ui(O, _e, ue) { let pe = O.p, Fe = pe.clone(), we = 1 - Math.exp(-ue * (O.on ? 15 : 6)); O.v.x += (_e.x - O.v.x) * we, O.v.z += (_e.z - O.v.z) * we, O.v.y = Math.max(-32, O.v.y - 22 * ue); let ze = _.filter(je => !je.gone && Math.abs(pe.x - je.x) < je.w / 2 + 1 && Math.abs(pe.z - je.z) < je.d / 2 + 1); function nt(je) { return Math.abs(pe.x - je.x) < je.w / 2 + .31 && Math.abs(pe.z - je.z) < je.d / 2 + .31; } for (let je of ["x", "z"])
+        const nearbyWorld = indexWebniteWorld(_);
+        function Ui(O, _e, ue) { let pe = O.p, Fe = pe.clone(), we = 1 - Math.exp(-ue * (O.on ? 15 : 6)); O.v.x += (_e.x - O.v.x) * we, O.v.z += (_e.z - O.v.z) * we, O.v.y = Math.max(-32, O.v.y - 22 * ue); let ze = nearbyWorld(pe); function nt(je) { return Math.abs(pe.x - je.x) < je.w / 2 + .31 && Math.abs(pe.z - je.z) < je.d / 2 + .31; } for (let je of ["x", "z"])
             pe[je] = Ju(pe[je] + O.v[je] * ue, -156, 156), ze.some(yn => nt(yn) && yn.y + yn.h / 2 > pe.y + .42 && yn.y - yn.h / 2 < pe.y + 1.85) && (pe[je] = Fe[je], O !== oe && O.on && (O.v.y = 6)); let Le = Math.max(-.74, m(pe.x, pe.z)); for (let je of ze)
             nt(je) && (je.y + je.h / 2 <= pe.y + .42 && (Le = Math.max(Le, je.y + je.h / 2)), je.y - je.h / 2 >= pe.y + 1.85 && pe.y + 1.85 + O.v.y * ue > je.y - je.h / 2 && (O.v.y = 0)); return pe.y += O.v.y * ue, O.on = pe.y <= Le, O.on && (pe.y = Le, O.v.y = 0), Rl(pe, Fe); }
         let fn = Yu({ scene: l, boxes: _, bindBox: ed, p: ae, me: oe, camera: f, trace: li, down: te, tap: ie, sound: c, ground: m, mode: o, heading: () => I }), { build: Xr, ghost: as, builds: ic, clear: Di, buildCover: $r } = fn, navigate = createBotNavigation(_, m), Yr = Zu({ navigate, players: be, me: oe, crates: Ce, move: Ui, trace: li, beam: De, damage: vn, alive: $e, mode: o, ground: m, boxes: _, sound: c, buildCover: $r, clear: Di, clock: () => ({ time: x, cx: Q, cz: le, ring: fe }) }), Gn = [], cs = [], ls = null, Kr = "", Zr = 0, sc = new At(.64, .4, .085), q = [9886717, 6617248, 11960831, 16766260].map(O => new Et({ color: O, wireframe: !1 }));
@@ -9205,20 +9320,66 @@ void main() {
             if(bot.on&&!(bot.lootJumpAt>x)){bot.v.y=6;bot.lootJumpAt=x+1;bot.lootSide=-side;}
         }
         function botAcquire(bot,step){
-            if(bot.weapon&&(bot.mag>0||bot.reserve>0))return true;
-            if(bot.weapon){bot.weapon=null;bot.mag=bot.reserve=0;bot.model.userData.equip("Tool");}
-            let target=null,cache=null,best=Infinity;
-            for(const entry of Gn){if(!entry.item.clip||entry.item.ammo+entry.item.reserve<=0||bot.lootIgnore?.get(entry.mesh)>x)continue;const dist=entry.mesh.position.distanceTo(bot.p),score=dist+Math.abs(entry.mesh.position.y-bot.p.y)*2;if(score<best){best=score;target=entry;}}
-            if(!target||best>24){for(const box of Ce){if(!box.visible||box.userData.vault||box.userData.airdrop||bot.lootIgnore?.get(box)>x)continue;const dist=box.position.distanceTo(bot.p),score=dist+Math.abs(box.position.y-bot.p.y)*2;if(score<best){best=score;cache=box;target=null;}}}
+            // A bot on its last magazine can detour to close supplies while it still has rounds.
+            if(bot.weapon && bot.reserve>0)return true;
+            const armed=bot.weapon && bot.mag>0;
+            if(bot.weapon && !armed){
+                bot.weapon=null;
+                bot.mag=bot.reserve=0;
+                bot.model.userData.equip("Tool");
+            }
+            const safeRadius=ot>0?Math.max(2,fe*.85):Infinity;
+            const retreat=Math.hypot(bot.p.x-Q,bot.p.z-le)>safeRadius;
+            if(armed && retreat)return true;
+            let target=null,cache=null,best=armed?14:Infinity;
+            function cost(object){
+                if(bot.lootIgnore?.get(object)>x)return Infinity;
+                const point=object.position;
+                const distance=point.distanceTo(bot.p);
+                // Never chase a pickup across the same boundary that triggers retreat.
+                if(distance>2.8 && Math.hypot(point.x-Q,point.z-le)>safeRadius)return Infinity;
+                return distance+Math.abs(point.y-bot.p.y)*2;
+            }
+            for(const entry of Gn){
+                if(!entry.item.clip || entry.item.ammo+entry.item.reserve<=bot.mag)continue;
+                const score=cost(entry.mesh);
+                if(score<best){best=score;target=entry;}
+            }
+            for(const box of Ce){
+                if(!box.visible || box.userData.vault&&!Oe.gone || box.userData.airdrop&&box.position.y>m(box.position.x,box.position.z)+2)continue;
+                const score=cost(box)+1;
+                if(score<best){best=score;cache=box;target=null;}
+            }
+            if(armed && !target && !cache)return true;
             let object=target?.mesh||cache,point=object?.position;
             if(object!==bot.lootTarget){bot.lootTarget=object;bot.lootSince=x;bot.lootBest=Infinity;}
             if(point){const distance=point.distanceTo(bot.p);if(distance<bot.lootBest-.4){bot.lootBest=distance;bot.lootSince=x;}if(x-bot.lootSince>4){(bot.lootIgnore??=new WeakMap()).set(object,x+15);bot.lootTarget=null;point=null;target=null;cache=null;}}
             const origin=bot.p.clone().add(Gt(0,1.1,0));
             if(point&&point.distanceTo(bot.p)<2.8){const direction=point.clone().sub(origin),range=direction.length();const obstruction=range>0.01&&li(origin,direction.normalize(),range).hit;if(!obstruction){
-                if(target){const item=target.item;Gn.splice(Gn.indexOf(target),1);l.remove(target.mesh);bot.weapon=item.name;bot.mag=item.ammo;bot.reserve=item.reserve;bot.loadoutVersion++;bot.brain=0;bot.model.userData.equip(item.name);return true;}
-                cache.visible=false;const base=cache.position.clone().add(Gt(.75,-.35,0));J(weaponLoot(Ja[Math.floor(Math.random()*Ja.length)],1),base);J({name:"Shield",ammo:1,tier:0},base.clone().add(Gt(-1.5,0,0)));
+                if(target){
+                    const item=target.item;
+                    Gn.splice(Gn.indexOf(target),1);
+                    l.remove(target.mesh);
+                    if(armed){
+                        const previous=Ja.find(kit=>kit.name===bot.weapon);
+                        if(previous)J({...previous,ammo:bot.mag,reserve:bot.reserve,tier:bot.tier},bot.p);
+                    }
+                    bot.weapon=item.name;
+                    bot.mag=item.ammo;
+                    bot.reserve=item.reserve;
+                    bot.tier=item.tier;
+                    bot.loadoutVersion++;
+                    bot.brain=0;
+                    bot.model.userData.equip(item.name);
+                    return true;
+                }
+                cache.visible=false;
+                const base=cache.position.clone().add(Gt(.75,-.35,0));
+                const tier=cache.userData.vault?3:cache.userData.airdrop?2:1;
+                J(weaponLoot(Ja[Math.floor(Math.random()*Ja.length)],tier),base);
+                J({name:"Shield",ammo:1,tier:0},base.clone().add(Gt(-1.5,0,0)));
             }}
-            const storm=ot>0&&Math.hypot(bot.p.x-Q,bot.p.z-le)>Math.max(2,fe*.85);
+            const storm=retreat && (!point || point.distanceTo(bot.p)>12);
             if(!point&&(!bot.lootRoam||bot.lootRoam.distanceTo(bot.p)<3||bot.lootRoamUntil<x)){const angle=Math.random()*Math.PI*2;bot.lootRoam=openGround({x:bot.p.x+Math.cos(angle)*16,z:bot.p.z+Math.sin(angle)*16},angle)||Gt(Q,bot.p.y,le);bot.lootRoamUntil=x+5;}
             const goal=storm?Gt(Q,bot.p.y,le):point||bot.lootRoam,direction=goal.clone().sub(bot.p);direction.y=0;
             if(direction.lengthSq()>.04)direction.normalize().multiplyScalar(storm?7:5);else if(point)direction.set(Math.cos(x),0,Math.sin(x)).multiplyScalar(3);
@@ -9477,6 +9638,7 @@ void main() {
     function Nl() { dn.setPixelRatio(Math.min(devicePixelRatio, 1.5) * ke.settings.quality), dn.setSize(innerWidth, innerHeight), oi.aspect = innerWidth / innerHeight, oi.updateProjectionMatrix(); }
     Nl();
     window.addEventListener("resize", Nl);
+    if (new URLSearchParams(location.search).has("diagnostics")) webniteDiagnostics(dn);
     var Ot = 0, wt = "", Wr = !1, Ft = ke.color, Fl = -.23, pd = 0, Gr = 0, si = -1, Hr = "All", Ri, md = "keyboard", kn = { build: !0, ranked: !1, size: 1 }, Ci, Xs = {}, In, Vr, rs = "", ai = ke.settings;
     function Ol(i = 660, e = .07) { if (!Ri || !ai.volume)
         return; let t = Ri.createOscillator(), n = Ri.createGain(); t.frequency.value = i, n.gain.value = ai.volume * .16, n.gain.exponentialRampToValueAtTime(1e-4, Ri.currentTime + e), t.connect(n).connect(Ri.destination), t.start(), t.stop(Ri.currentTime + e); }

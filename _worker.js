@@ -1,9 +1,11 @@
 const shell = `<!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Webnite</title>
-<link rel="stylesheet" href="/game.css?v=next-08">
-<script defer src="/src/navigation.js?v=next-08"></script>
-<script defer src="/game.js?v=next-08"></script></head>
+<link rel="stylesheet" href="/game.css?v=next-09">
+<script defer src="/src/navigation.js?v=next-09"></script>
+<script defer src="/src/spatial.js?v=next-09"></script>
+<script defer src="/src/diagnostics.js?v=next-09"></script>
+<script defer src="/game.js?v=next-09"></script></head>
 <body><div id="ui"></div><div id="hud"></div></body></html>`
 
 export default {

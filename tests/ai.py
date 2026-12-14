@@ -16,6 +16,7 @@ const samples = bots.map(b => ({
     origin: b.p.clone(), stationary:0, stalled:false, landed:false,
     rearmed:false, empty:false, armed:false, lastAmmo:0, version:0, shots:0
 }));
+const tickStart=performance.now();
 let frame = 0;
 for (; frame < config.seconds * 60 && !ne; frame++) {
     if (config.observer) {
@@ -47,6 +48,7 @@ for (; frame < config.seconds * 60 && !ne; frame++) {
 }
 const live = bots.filter(b => b.hp > 0);
 window.stats = {
+    tickMs: Math.round((performance.now()-tickStart)*1000/frame)/1000,
     seconds: Math.round(frame / 60), bots:bots.length,
     landed:samples.filter(b => b.landed).length,
     armed:samples.filter(b => b.armed).length,
@@ -103,6 +105,7 @@ def main():
                     page = browser.new_page()
                     errors = []
                     page.on("pageerror", lambda error: errors.append(str(error)))
+                    page.add_script_tag(path=ROOT / "src/spatial.js")
                     if navigation.exists():
                         page.add_script_tag(path=navigation)
                     page.add_script_tag(content=source)
