@@ -1,0 +1,3 @@
+# Webnite engineering roles
+
+These are sequential responsibilities, not running subagents. OMEGA coordinates and approves integrated changes. ATLAS world; ARES combat; HERMES movement/camera; APOLLO graphics; HEPHAESTUS building; ATHENA AI; PROMETHEUS character/animation; TITAN performance; NEXUS future networking; IRIS HUD; ORION input; ECHO audio; SENTINEL regression tests; CHRONOS source and deployment. Work from current branch hash, test before promotion, preserve saves and history, use authorized assets, no fabricated tests or paid infrastructure without approval. Never mark a phase complete solely from an isolated test.

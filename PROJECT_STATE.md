@@ -1,3 +1,3 @@
 # Webnite — Operation Next Generation
 
-Next 02 builds on Next 01 (e7ca030). Phase A/B: actual setup milestone loading, initialization cleanup and retry, separate freefall and gliding movement and pose. Retained all existing game systems and local saves. Worker asset version updated to next-02. Tested source Git blob: 217bac536ced91802cc0824268d0761f86437731.
+Next 03 builds on Next 02 (c023b756). Added shared freefall procedural pose, corrected airborne/warmup bot heading, transformed weapon tracer origins, terrain-aware camera obstruction, map input isolation, and corrected teammate-only map/HUD indicators. Worker cache version next-03. The tested game.js blob is 15ed1b0451ff9e5a66a6e75f8e703ada8cfad89a.
