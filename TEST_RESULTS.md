@@ -1,8 +1,8 @@
-# Test results — Next 01
+# Test results — Next 02
 
-- Node syntax check: game.js and _worker.js passed.
-- Isolated JS: empty inventory, pickup, partial reload, ammunition consumption, chest loot and dropping passed.
-- Browser simulation with stub renderer: warmup (16 bots), shared randomized bus, free-look, map marker, staggered AI jumps and landing passed.
-- Real Chromium WebGL2 smoke test: Webnite title and lobby, Play to waiting island, Escape/Leave Match, return and second match with exactly one arena, no captured page errors: passed.
-- Graphics setup: Xvfb virtual display (1280x720x24); Chromium headful with `--ignore-gpu-blocklist --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`; Mesa llvmpipe and SwiftShader separately created real WebGL2 contexts. These are test environment options, not production requirements. Software rendering is not a performance benchmark.
-- Physical controllers, full visual match lifecycle and live production deployment: unverified.
+- Node syntax validation: game.js and Worker module passed.
+- Six isolated inventory checks: empty inventory, pickup/equip, finite partial reload, one-round consumption, cache loot/reserve and drop passed.
+- Real Chromium via Xvfb + SwiftShader: lobby title, loading to spawn island, leave match, second match single arena, no page errors passed.
+- Accelerated browser simulation with stub renderer: 16 warmup contestants, shared bus, free-look, map marker, staggered deployment, all 16 landing, marker persistence and storm timer passed.
+- Injected failure at 70% setup: initial test found HUD pointer interception; fixed pointer-events and repeated real WebGL2 test. Failure notice dismisses, lobby restores, retry reaches arena, no uncaught page errors.
+- No claim of physical controller, full-render deployment or live Cloudflare verification. SwiftShader is software rendering, not a performance benchmark.

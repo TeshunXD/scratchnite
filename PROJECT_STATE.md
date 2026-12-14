@@ -1,3 +1,3 @@
 # Webnite — Operation Next Generation
 
-Next 01: preserved the existing game and Cloudflare Pages entry point. Changed the browser title, lobby and loading branding to Webnite; migrated saves with a legacy read fallback. Randomized the shared transport route and guarded duplicate match starts. Both branch heads were at c21cc156 before this release.
+Next 02 builds on Next 01 (e7ca030). Phase A/B: actual setup milestone loading, initialization cleanup and retry, separate freefall and gliding movement and pose. Retained all existing game systems and local saves. Worker asset version updated to next-02. Tested source Git blob: 217bac536ced91802cc0824268d0761f86437731.
