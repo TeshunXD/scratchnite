@@ -21,3 +21,6 @@
 #arena.warmup .help{display:none}
 
 #arena.expanded .mapControls{max-width:min(76vh,78vw);white-space:normal;line-height:1.35}
+
+#arena.observing > :not(.phaseBanner):not(.pause){display:none}
+#arena.observing .phaseBanner{top:85%;font-size:1.45vw;pointer-events:none}
