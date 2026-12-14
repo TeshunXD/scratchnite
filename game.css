@@ -19,3 +19,5 @@
 #arena.expanded .phaseBanner,#arena.expanded .hint,#arena.expanded .aim,#arena.expanded .marker,#arena.expanded .damageNumbers{visibility:hidden}
 #arena .marker b.waypoint{color:#90efff;border:1px solid #59dfff;background:#06335dcc}
 #arena.warmup .help{display:none}
+
+#arena.expanded .mapControls{max-width:min(76vh,78vw);white-space:normal;line-height:1.35}

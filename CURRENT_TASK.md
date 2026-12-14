@@ -1,6 +1,6 @@
 # Next priorities
 
-1. Tactical map zoom/pan, controller map inputs and glider visual verification.
-2. Improve AI navigation beyond local obstacle avoidance, and evaluate deterministic full-match tests and additional seeds.
-3. Upgrade procedural characters with authorized rigged assets and improve movement/camera.
-4. Full-render lifecycle and hardware controller tests, performance and live deployment verification.
+1. Run deterministic full-match regression tests through victory and defeat and fix any result-state bugs.
+2. Improve bot navigation beyond local obstacle avoidance, especially interiors and blocked loot targets.
+3. Upgrade procedural characters using authorized rigged assets, improve movement/camera and visual deployment.
+4. Full-render lifecycle, physical controller tests, performance profiling and live deployment verification.

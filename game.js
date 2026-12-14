@@ -9070,6 +9070,14 @@ void main() {
         for(const side of [-1,1]){stageBox(side*12,5.6,-13,.25,5.2,.25,0x415266);stageBox(side*12,8.25,-13,2,.25,.8,0xffe7a2);}
         l.add(staging);
         let busTime=-1, marker=null, mapCursor={x:0,z:0}, mapUsingPad=false;
+        let mapZoom=1,mapCenter={x:0,z:0},mapDrag=null;
+        const mapCanvas=M("canvas");
+        function mapClamp(){const limit=150-150/mapZoom;mapCenter.x=Ju(mapCenter.x,-limit,limit);mapCenter.z=Ju(mapCenter.z,-limit,limit);}
+        function mapWorld(px,py){return {x:mapCenter.x+(px-150)/mapZoom,z:mapCenter.z+(py-150)/mapZoom};}
+        function mapPixel(event){const bounds=mapCanvas.getBoundingClientRect();return {x:(event.clientX-bounds.left)*300/bounds.width,z:(event.clientY-bounds.top)*300/bounds.height};}
+        function zoomMap(factor,px=150,py=150){const anchor=mapWorld(px,py);mapZoom=Ju(mapZoom*factor,1,3);mapCenter.x=anchor.x-(px-150)/mapZoom;mapCenter.z=anchor.z-(py-150)/mapZoom;mapClamp();}
+        function keepCursorVisible(){const edge=125/mapZoom;mapCenter.x=Ju(mapCenter.x,mapCursor.x-edge,mapCursor.x+edge);mapCenter.z=Ju(mapCenter.z,mapCursor.z-edge,mapCursor.z+edge);mapClamp();}
+        function resetMapView(){mapZoom=1;mapCenter.x=mapCenter.z=0;mapDrag=null;}
         const markerBeam=new tt(new hn(.13,.48,75,12,1,true),new Et({color:0x36dcff,transparent:true,opacity:.40,depthWrite:false,side:Xt}));markerBeam.visible=false;l.add(markerBeam);
         const routeAngle=Math.random()*Math.PI*2,routeX=Math.sin(routeAngle),routeZ=Math.cos(routeAngle);
         const busDistance=time=>135-Math.min(flightSeconds,Math.max(0,time))*13.5;
@@ -9134,10 +9142,14 @@ void main() {
         else
             for (let ue = 0; ue < 18; ue++)
                 _e(ue) && Ae("p" + ue), O[ue] || dt.delete("p" + ue); Jt = O; }
-        function openMap(){me=true;mapUsingPad=!!et;mapCursor=marker?{...marker}:{x:Ju(ae.x,-145,145),z:Ju(ae.z,-145,145)};document.exitPointerLock?.();dt.clear();G.clear();}
-        function closeMap(){me=false;dt.clear();G.clear();}
+        function openMap(){me=true;resetMapView();mapUsingPad=!!et;mapCursor=marker?{...marker}:{x:Ju(ae.x,-145,145),z:Ju(ae.z,-145,145)};document.exitPointerLock?.();dt.clear();G.clear();}
+        function closeMap(){me=false;resetMapView();dt.clear();G.clear();}
         function setMarker(px,pz){marker={x:Ju(px,-150,150),z:Ju(pz,-150,150)};mapCursor={...marker};markerBeam.position.set(marker.x,Math.max(0,m(marker.x,marker.z))+37.5,marker.z);}
-        Me(M("canvas"),"pointerdown",event=>{if(V)return;event.stopPropagation();event.preventDefault();if(!me){if(event.button===0)openMap();return;}mapUsingPad=false;const bounds=event.currentTarget.getBoundingClientRect();if(event.button===2){marker=null;return;}if(event.button===0)setMarker((event.clientX-bounds.left)/bounds.width*300-150,(event.clientY-bounds.top)/bounds.height*300-150);});
+        Me(mapCanvas,"pointerdown",event=>{if(V)return;event.stopPropagation();event.preventDefault();if(!me){if(event.button===0)openMap();return;}mapUsingPad=false;if(event.button===2){marker=null;return;}if(event.button!==0&&event.button!==1)return;const pt=mapPixel(event);mapDrag={id:event.pointerId,button:event.button,start:pt,center:{...mapCenter},dragged:false};mapCanvas.setPointerCapture?.(event.pointerId);});
+        Me(mapCanvas,"pointermove",event=>{if(!me||!mapDrag||mapDrag.id!==event.pointerId)return;const pt=mapPixel(event),dx=pt.x-mapDrag.start.x,dz=pt.z-mapDrag.start.z;if(Math.hypot(dx,dz)>3)mapDrag.dragged=true;if(mapDrag.dragged){mapCenter.x=mapDrag.center.x-dx/mapZoom;mapCenter.z=mapDrag.center.z-dz/mapZoom;mapClamp();}});
+        Me(mapCanvas,"pointerup",event=>{if(!me||!mapDrag||mapDrag.id!==event.pointerId)return;const drag=mapDrag;mapDrag=null;if(!drag.dragged&&drag.button===0){const pt=mapPixel(event),world=mapWorld(pt.x,pt.z);setMarker(world.x,world.z);}});
+        Me(mapCanvas,"pointercancel",()=>{mapDrag=null;});Me(mapCanvas,"lostpointercapture",()=>{mapDrag=null;});
+        Me(mapCanvas,"wheel",event=>{if(!me)return;event.preventDefault();event.stopPropagation();mapUsingPad=false;const pt=mapPixel(event);zoomMap(Math.exp(-Ju(event.deltaY,-180,180)*.003),pt.x,pt.z);});
         function Ys(O) { let _e = et?.axes[O] || 0, ue = et?.axes[O + 1] || 0, pe = Math.hypot(_e, ue), Fe = pe > s.deadzone ? Math.min(1, (pe - s.deadzone) / (1 - s.deadzone)) / pe : 0; return [_e * Fe, ue * Fe]; }
         function li(O, _e, ue, pe) { let Fe = new _i(O, _e), we = Gt(), ze = null; function nt(Le, je) { if (Fe.intersectBox(Le, we)) {
             let yn = O.distanceTo(we);
@@ -9275,9 +9287,13 @@ void main() {
                 return ae.copy(_e).y = Fe, oe.v.y = 0, !0;
         } return !1; }
         function lt(O) { x += O;
+        const mapWasOpen=me;
         if(ie("Tab")||ie("p12")&&(!$||me)){if(me)closeMap();else openMap();}
-        const mapInput=me;
-        if(me){let [mx,mz]=Ys(0);if(Math.abs(mx)+Math.abs(mz)>.02){mapUsingPad=true;mapCursor.x=Ju(mapCursor.x+mx*O*110,-150,150);mapCursor.z=Ju(mapCursor.z+mz*O*110,-150,150);}if(ie("p0")||ie("Enter"))setMarker(mapCursor.x,mapCursor.z);if(ie("p2")||ie("Delete"))marker=null;if(ie("p1"))closeMap();}
+        const mapInput=me||mapWasOpen;
+        if(me){let [mx,mz]=Ys(0),[px,pz]=Ys(2);if(Math.abs(mx)+Math.abs(mz)>.02){mapUsingPad=true;mapCursor.x=Ju(mapCursor.x+mx*O*110/mapZoom,-150,150);mapCursor.z=Ju(mapCursor.z+mz*O*110/mapZoom,-150,150);keepCursorVisible();}
+            if(Math.abs(px)+Math.abs(pz)>.02){mapUsingPad=true;mapCenter.x+=px*O*125/mapZoom;mapCenter.z+=pz*O*125/mapZoom;mapClamp();}
+            if(ie("p4")||ie("Minus"))zoomMap(1/1.35);if(ie("p5")||ie("Equal"))zoomMap(1.35);
+            if(ie("p0")||ie("Enter"))setMarker(mapCursor.x,mapCursor.z);if(ie("p2")||ie("Delete"))marker=null;if(ie("p1"))closeMap();}
         let [_e,ue]=Ys(2);if(!me&&!mapInput)It(_e*O*3.2,ue*O*2.2); let pe = Gt(-Math.sin(I), 0, -Math.cos(I)), Fe = Gt(Math.cos(I), 0, -Math.sin(I)), [we, ze] = Ys(0), nt = pe.clone().multiplyScalar(+te("KeyW") - te("KeyS") - ze).addScaledVector(Fe, +te("KeyD") - te("KeyA") + we).clampLength(0, 1); if(me||mapInput)nt.set(0,0,0); let Le = !me && !mapInput && !fn.editing && (ie("Space") || ie("p0")); if (!me && !mapInput && ie("p10") && (Be = !Be), !me && !mapInput && (ie("p11") || ie("KeyC")) && (Ve = !Ve, s.modern && Ve && oe.on && Math.hypot(oe.v.x, oe.v.z) > 7 ? (at = .72, Tt.set(oe.v.x, 0, oe.v.z).normalize()) : at = 0), N === "warmup") {
             if(Le&&oe.on)oe.v.y=8;Ui(oe,nt.multiplyScalar(Be||te("ShiftLeft")?9:6),O);ae.x=Ju(ae.x,stagingX-15,stagingX+15);ae.z=Ju(ae.z,stagingZ-15,stagingZ+15);
             if(!me&&!mapInput&&o.build&&(ie("KeyB")||ie("p1"))){fn.cancel();$=!$;P=0;}
@@ -9310,12 +9326,13 @@ void main() {
         function We() {
             w.classList.toggle("expanded", me), w.classList.toggle("airborne", N!=="land"&&N!=="warmup");w.classList.toggle("warmup",N==="warmup");
             M(".phaseBanner").textContent=N==="warmup"?"WAITING ISLAND · DEPARTURE IN "+Math.max(0,Math.ceil(warmupSeconds-x))+"s":N==="flight"?"TRANSPORT · "+be.filter(b=>!b.boss&&b.deploy==="flight").length+" ABOARD": "";
-            M(".mapControls").textContent=me?(et?"LEFT STICK · MOVE  /  A · MARK  /  X · CLEAR  /  B · CLOSE":"CLICK · PLACE MARKER  /  RIGHT CLICK · CLEAR  /  TAB · CLOSE"): (et?"D-PAD UP · MAP":"TAB · MAP");
+            M(".mapControls").textContent=me?((et?"L STICK · CURSOR / R STICK · PAN / LB RB · ZOOM / A · MARK / X · CLEAR / B · CLOSE":"CLICK · MARK / DRAG · PAN / SCROLL · ZOOM / RIGHT CLICK · CLEAR / TAB · CLOSE")+"  ·  "+mapZoom.toFixed(1)+"×"): (et?"D-PAD UP · MAP":"TAB · MAP");
             let O = (360 - Math.round(I * 180 / Math.PI) % 360) % 360;
             M(".north").textContent = "‹   " + ["N","NE","E","SE","S","SW","W","NW","N"][Math.round(O/45)] + "  " + O + "°   ›" + (marker ? "   ◆ " + Math.round(Math.hypot(marker.x-ae.x,marker.z-ae.z)) + " m" : "");
             let _e = p.find(Le => Rl(Le, ae) < 24);
+            S.setTransform(1,0,0,1,0,0);S.clearRect(0,0,300,300);S.save();if(me){S.translate(150,150);S.scale(mapZoom,mapZoom);S.translate(-150-mapCenter.x,-150-mapCenter.z);}
             if (M(".radar div").textContent = (_e && N!=="warmup" ? _e.name + " · " : "") + (N==="warmup"?"LOCAL AI PRACTICE":N==="flight"?"CHOOSE LANDING SITE":Math.ceil(he)+"s · "+$e().filter(Le=>!Le.boss).length+" LEFT"), S.drawImage(C, 0, 0), N==="warmup"&&(S.fillStyle="#b4c48c",S.fillRect(150+stagingX-17,150+stagingZ-17,34,34)), S.beginPath(), S.arc(150 + Q, 150 + le, fe, 0, Math.PI * 2), S.strokeStyle = "white", S.lineWidth = 3, ot>0&&S.stroke(), S.rect(0, 0, 300, 300), S.fillStyle = "#933bea99", ot>0 && S.fill("evenodd"), S.save(), qe.visible && (S.fillStyle = "#ffee26", S.fillRect(144, 183, 12, 12)), busTime>=0&&busTime<flightSeconds && (S.strokeStyle="white",S.setLineDash([4,6]),S.beginPath(),S.moveTo(150+busX(0),150+busZ(0)),S.lineTo(150+busX(flightSeconds),150+busZ(flightSeconds)),S.stroke(),S.setLineDash([]),S.fillStyle="#66cfff",S.fillRect(150+busX(busTime)-5,150+busZ(busTime)-5,10,10)), me) {
-                S.font = "bold 10px sans-serif", S.textAlign = "center", S.lineWidth = 3, S.strokeStyle = "#0d2346", S.fillStyle = "white";
+                S.font = "bold "+(10/mapZoom)+"px sans-serif", S.textAlign = "center", S.lineWidth = 3/mapZoom, S.strokeStyle = "#0d2346", S.fillStyle = "white";
                 for (let Le of p)
                     S.strokeText(Le.name, 150 + Le.x, 150 + Le.z), S.fillText(Le.name, 150 + Le.x, 150 + Le.z);
             }
@@ -9325,7 +9342,7 @@ void main() {
                 Le.item.name === "Keycard" && (S.fillStyle = "#ffea00", S.fillRect(144 + Le.mesh.position.x, 144 + Le.mesh.position.z, 12, 12));
             marker && (S.fillStyle="#29d6ff",S.strokeStyle="white",S.lineWidth=1.8,S.beginPath(),S.moveTo(150+marker.x,150+marker.z),S.lineTo(144+marker.x,140+marker.z),S.lineTo(150+marker.x,134+marker.z),S.lineTo(156+marker.x,140+marker.z),S.closePath(),S.fill(),S.stroke());
             if(me&&mapUsingPad){S.strokeStyle="#fff";S.lineWidth=1.4;S.beginPath();S.arc(150+mapCursor.x,150+mapCursor.z,6,0,Math.PI*2);S.stroke();}
-            S.translate(150 + ae.x, 150 + ae.z), S.rotate(-I), S.beginPath(), S.moveTo(0, -12), S.lineTo(8, 9), S.lineTo(0, 5), S.lineTo(-8, 9), S.fillStyle = "white", S.fill(), S.restore(), M(".stats").innerHTML = Ge.kills + " ELIMS" + (o.build ? " \xB7 " + fn.supplies + " MATERIALS" : "") + (K ? " \xB7 KEYCARD" : "") + '<div class="bar" style="--tone:#24b8ff;--value:' + oe.shield + '%">\u25C7 ' + oe.shield + '</div><div class="bar" style="--tone:#48d13d;--value:' + oe.hp + '%">+ ' + oe.hp + "</div>";
+            S.translate(150 + ae.x, 150 + ae.z), S.rotate(-I), S.beginPath(), S.moveTo(0, -12), S.lineTo(8, 9), S.lineTo(0, 5), S.lineTo(-8, 9), S.fillStyle = "white", S.fill(), S.restore(), S.restore(), M(".stats").innerHTML = Ge.kills + " ELIMS" + (o.build ? " \xB7 " + fn.supplies + " MATERIALS" : "") + (K ? " \xB7 KEYCARD" : "") + '<div class="bar" style="--tone:#24b8ff;--value:' + oe.shield + '%">\u25C7 ' + oe.shield + '</div><div class="bar" style="--tone:#48d13d;--value:' + oe.hp + '%">+ ' + oe.hp + "</div>";
             let ue = ee ? "Tool" : ye[H].name;
             M(".belt").innerHTML = ($ ? fn.label : P > 0 ? "RELOADING" : ue.toUpperCase() + (!ee && ye[H].clip ? " · " + ye[H].ammo + " / " + (ye[H].reserve||0) : "")) + "<br>" + ($ ? nx : ye).map((Le, je) => '<span class="' + (($ ? fn.piece === je : H === je && !ee) ? "selected" : "") + '">' + ($ ? Le : Le.name === "Empty" ? "\u2014" : '<img alt="' + Le.name + '" src="' + e[Le.name] + '"><i>' + "\u2605".repeat(Le.tier || 0) + "</i>") + ($ ? "<br>" + (et ? ["RT", "RB", "LT", "LB"][je] : je + 1) : Le.name==="Empty"?"":Le.ammo) + "</span>").join("") + "<br>" + (et ? "X Use \xB7 Y Tool \xB7 Menu" : "E Use \xB7 F Tool \xB7 Esc Menu") + (o.build ? " \xB7 B Build" : ""), M(".aim").textContent = N !== "land" && N !== "warmup" ? "" : ve > 0 ? se : A ? "\xB7" : "+", Ee(), M(".aim").style.color = ve > 0 ? "#ffed23" : "white";
             let pe = et && /dualsense|054c|wireless controller/i.test(et.id), Fe = et ? pe ? "\xD7" : "A" : "SPACE", we = X(), ze = we ? (et ? pe ? "\u25A1" : "X" : "E") + "  \u2022  " + we.label : "";
