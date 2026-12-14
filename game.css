@@ -18,4 +18,4 @@
 #arena.expanded .mapControls{font-size:clamp(10px,1.1vw,18px)}
 #arena.expanded .phaseBanner,#arena.expanded .hint,#arena.expanded .aim,#arena.expanded .marker,#arena.expanded .damageNumbers{visibility:hidden}
 #arena .marker b.waypoint{color:#90efff;border:1px solid #59dfff;background:#06335dcc}
-#arena.warmup .help,#arena.warmup .belt,#arena.warmup .stats{display:none}
+#arena.warmup .help{display:none}

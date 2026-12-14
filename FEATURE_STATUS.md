@@ -1,7 +1,8 @@
 # Feature status
 
-- Next 01: branding, randomized shared bus, duplicate-start guard, save fallback.
-- Next 02: milestone loading, first frame before HUD reveal, setup retry, distinct aerial movement.
-- Next 03: freefall pose, corrected AI facing, transformed tracer origin, terrain camera obstruction, map close isolation, friendly-only map markers.
-- Next 04: unarmed contestant deployment, floor/cache acquisition with line-of-sight check, visible equipped gun, finite bot ammo and delayed partial reload, actual weapon/ammo death drops, and more floor loot. Real WebGL2 startup/repeat match and isolated ammo/deployment tests passed.
-- Remaining: rigged assets, advanced animation/physics, full-match visual QA, physical controllers, multiplayer, performance and world fidelity.
+- Next 01: branding, randomized bus, duplicate-start guard, save fallback.
+- Next 02: milestone loading, first frame, setup recovery, distinct aerial movement.
+- Next 03: freefall pose, AI facing, muzzle origins, terrain camera obstruction, map isolation and teammate markers.
+- Next 04: bots deploy unarmed and acquire loot, finite ammo and reload, equipment death drops.
+- Next 05: practice weapons and building; all temporary equipment and structures cleared on departure; Zero Build stays non-building; improved local steering for unarmed bots and grounded teammate targeting. Existing inventory and bot ammo regression tests pass.
+- Remaining: detailed worlds, high-quality rigged assets, advanced animation/physics, full visual match, physical controllers, multiplayer, performance and production QA.

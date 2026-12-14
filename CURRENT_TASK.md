@@ -1,6 +1,6 @@
 # Next priorities
 
-1. Improve unarmed bot obstacle navigation, looting priorities and shared weapon rules; test loot and storm behavior across more seeds.
-2. Add spawn island practice weapons/building that reset on boarding.
-3. Upgrade character rig/animation with authorized assets, camera smoothing and movement.
-4. Full-render deployment, controller hardware and production QA.
+1. Tactical map zoom/pan, controller map inputs and glider visual verification.
+2. Improve AI navigation beyond local obstacle avoidance, and evaluate deterministic full-match tests and additional seeds.
+3. Upgrade procedural characters with authorized rigged assets and improve movement/camera.
+4. Full-render lifecycle and hardware controller tests, performance and live deployment verification.

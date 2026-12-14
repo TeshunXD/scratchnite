@@ -8891,7 +8891,7 @@ void main() {
         let L = Math.floor(Q / 15) * 5;
         M[0] += Q - 2 * L, M[1] += L, M[2] += L;
     } } function fe() { for (let Q of p)
-        Q.map.dispose(), Q.dispose(); v.dispose(), _.dispose(); } return { build: k, ghost: m, builds: u, clear: B, buildCover: se, add: ve, cancel: ne, dispose: fe, get editing() { return !!b; }, get piece() { return y; }, get supplies() { return M.reduce((Q, le) => Q + le, 0); }, get label() { return b ? Array.from({ length: 9 }, (le, he) => { let L = I & 1 << he ? "\u25A1" : "\u25A0"; return (he === x ? '<strong style="background:#ffef12;color:#102343;display:inline;padding:0;width:auto">' + L + "</strong>" : L) + (he % 3 === 2 ? "<br>" : " "); }).join("") + "Arrows \xB7 Space / RT cut \xB7 Enter / Y save \xB7 R / X reset" : El[g] + " " + M[g] + " \xB7 M / \u2192 material \xB7 G / Y quick edit \xB7 H / \u2191 grid"; } }; }
+        Q.map.dispose(), Q.dispose(); v.dispose(), _.dispose(); } return { build: k, ghost: m, builds: u, clear: B, buildCover: se, add: ve, cancel: ne, resetPractice:()=>{ne();for(const plan of [...w])H(plan);u.length=0;M.splice(0,3,45,0,0);g=y=T=S=0;}, dispose: fe, get editing() { return !!b; }, get piece() { return y; }, get supplies() { return M.reduce((Q, le) => Q + le, 0); }, get label() { return b ? Array.from({ length: 9 }, (le, he) => { let L = I & 1 << he ? "\u25A1" : "\u25A0"; return (he === x ? '<strong style="background:#ffef12;color:#102343;display:inline;padding:0;width:auto">' + L + "</strong>" : L) + (he % 3 === 2 ? "<br>" : " "); }).join("") + "Arrows \xB7 Space / RT cut \xB7 Enter / Y save \xB7 R / X reset" : El[g] + " " + M[g] + " \xB7 M / \u2192 material \xB7 G / Y quick edit \xB7 H / \u2191 grid"; } }; }
     var Ku = { Pulse: { range: 51, spacing: 15, power: 9, period: .39, clip: 22 }, Spark: { range: 33, spacing: 9, power: 6, period: .23, clip: 34 }, Nova: { range: 72, spacing: 25, power: 23, period: 1.2, clip: 5 } }, nn = (i, e) => Math.hypot(i.x - e.x, i.z - e.z), Qa = (i, e) => i.clone().add(new F(0, e, 0)), ss = (i, e) => new F(e.x - i.x, 0, e.z - i.z).normalize();
     function J0(i) { let e = Ku[i.weapon] || Ku.Pulse; return { kit: e, loadout: i.loadoutVersion, home: i.p.clone(), course: new F, boldness: Math.random(), side: Math.random() < .5 ? -1 : 1, strafeUntil: 0, goal: null, rethink: 0, reloadUntil: 0, coverReady: 0, medicine: i.boss ? 2 : 0, healing: 0, lastHit: 0, vitality: i.hp + i.shield, sightedAt: 0, flashUntil: 0, seenUntil: 0, target: null, stuck: 0, previous: i.p.clone(), shelter: null, retreatUntil: 0 }; }
     function Zu({ players: i, me: e, crates: t, move: n, trace: s, beam: r, damage: o, mode: a, ground: c, boxes: l, buildCover: h, clock: d, clear: f }) { let m = new WeakMap; function _(g, y, T) { let S = Qa(g.p, 1.32), C = null, b = 1 / 0; for (let x of i) {
@@ -8936,7 +8936,7 @@ void main() {
         if (!N)
             return C.multiplyScalar(b);
     } return T; } function u(g, y, T, S, C) { if (g.boss)
-        return y.home; let b = i.find(z => z.team === g.team && z.hp > 0); if (b && b !== g && nn(b.p, g.p) > 13)
+        return y.home; let b = i.find(z => z.team === g.team && z.hp > 0 && z.deploy === "land"); if (b && b !== g && nn(b.p, g.p) > 13)
         return b.p; let x = null, I = 42; if (y.medicine < 1)
         for (let z of t) {
             if (!z.visible || z.userData.vault || nn(z.position, e.p) < 10 || nn(z.position, S) > C)
@@ -9038,6 +9038,8 @@ void main() {
         let x = 0, I = 0, z = -.22, N = "warmup", V = !1, ne = !1, H = 0, ee = !0, $ = !1, me = !1, K = !1, B = 0, Z = 0, D = 0, A = !1, P = 0, W = 0, k = 0, se = "", ve = 0, fe = 165, Q = 0, le = 0, he = 30, L = Math.random() * Math.PI * 2, Ge = { kills: 0, damage: 0, distance: 0, chests: 0, vaults: 0 }, ye = Array.from({length:5}, () => ({name:"Empty", ammo:0}));
         // Each firearm carries its own finite reserve. Loot and caches replenish it.
         const reserveLimit = 250;
+        // Practice weapons are temporary; the live match always starts empty.
+        for(let slot=0;slot<Ja.length;slot++)ye[slot]=weaponLoot(Ja[slot]);
         function weaponLoot(kit, tier=0) { return {...kit, tier, ammo:kit.clip, reserve:kit.clip * 2}; }
         function reloadDuration(item) { return item.name === "Nova" ? 2.35 : item.name === "Spark" ? 1.55 : 1.9; }
         let Oe = _.find(O => O.vault), be = [], Ke = v.filter(O => !O.vault), Ie = [16736849, 9979631, 6135806, 8904004, 16741044, 16747556], U = new Sr(.52, 18);
@@ -9073,6 +9075,7 @@ void main() {
         const busDistance=time=>135-Math.min(flightSeconds,Math.max(0,time))*13.5;
         const busX=time=>routeX*busDistance(time),busZ=time=>routeZ*busDistance(time);
         function startBus(){
+            fn.resetPractice();for(let slot=0;slot<ye.length;slot++)ye[slot]={name:"Empty",ammo:0};H=0;ee=true;$=false;P=W=D=B=Z=0;oe.cool=0;oe.model.userData.equip(null);
             N="flight";busTime=0;staging.visible=false;stagingBoxes.forEach(box=>box.gone=true);I=routeAngle;z=-.30;A=false;Ve=false;Be=false;at=0;
             for(const bot of be){bot.v.set(0,0,0);bot.on=false;if(bot.boss){bot.deploy="land";bot.model.visible=true;continue;}bot.deploy="flight";bot.model.visible=false;bot.p.set(busX(0),66,busZ(0));}
             dt.clear();G.clear();
@@ -9122,7 +9125,7 @@ void main() {
             V || (O.preventDefault(), Ae(O.code));
         } }), Me(window, "keyup", O => dt.delete(O.code)), Me(window, "blur", () => { V || Se(); }), Me(w, "contextmenu", O => O.preventDefault()), Me(w, "mousedown", O => { if(!V&&!me){if(!document.pointerLockElement)try{w.requestPointerLock?.()?.catch(()=>{});}catch{} Ae("m"+O.button);} }), Me(window, "mouseup", O => dt.delete("m" + O.button));
         function It(O, _e) { let ue = s.sensitivity * (A ? .55 : 1); I -= O * ue, z = Ju(z - _e * ue, -1.43, 1.28); }
-        Me(window, "mousemove", O => { !V && !me && (document.pointerLockElement || O.buttons) && It(O.movementX * .0024, O.movementY * .0024); }), Me(w, "wheel", O => { !V && !me && !$ && N==="land" && Re(H + Math.sign(O.deltaY)); });
+        Me(window, "mousemove", O => { !V && !me && (document.pointerLockElement || O.buttons) && It(O.movementX * .0024, O.movementY * .0024); }), Me(w, "wheel", O => { !V && !me && !$ && (N==="land"||N==="warmup") && Re(H + Math.sign(O.deltaY)); });
         let et, Jt = Array.from(navigator.getGamepads?.() || []).find(Boolean)?.buttons.map(O => O.pressed) || [];
         function _n() { et = Array.from(navigator.getGamepads?.() || []).find(Boolean); let O = et?.buttons.map(ue => ue.pressed) || [], _e = ue => O[ue] && !Jt[ue]; if (_e(9))
             Se();
@@ -9161,6 +9164,7 @@ void main() {
             nt(je) && (je.y + je.h / 2 <= pe.y + .42 && (Le = Math.max(Le, je.y + je.h / 2)), je.y - je.h / 2 >= pe.y + 1.85 && pe.y + 1.85 + O.v.y * ue > je.y - je.h / 2 && (O.v.y = 0)); return pe.y += O.v.y * ue, O.on = pe.y <= Le, O.on && (pe.y = Le, O.v.y = 0), Rl(pe, Fe); }
         let fn = Yu({ scene: l, boxes: _, bindBox: ed, p: ae, me: oe, camera: f, trace: li, down: te, tap: ie, sound: c, ground: m, mode: o, heading: () => I }), { build: Xr, ghost: as, builds: ic, clear: Di, buildCover: $r } = fn, Yr = Zu({ players: be, me: oe, crates: Ce, move: Ui, trace: li, beam: De, damage: vn, alive: $e, mode: o, ground: m, boxes: _, sound: c, buildCover: $r, clear: Di, clock: () => ({ time: x, cx: Q, cz: le, ring: fe }) }), Gn = [], cs = [], ls = null, Kr = "", Zr = 0, sc = new At(.64, .4, .085), q = [9886717, 6617248, 11960831, 16766260].map(O => new Et({ color: O, wireframe: !1 }));
         disposeBuild=()=>fn.dispose();
+        if(o.build)fn.add(150,"wood");
         function j(O) { Kr = O, Zr = x + 2.4; }
         function J(O, _e) { let ue = O.name === "Keycard", pe = oe.model.userData.prop(O.name) || new tt(sc, q[ue ? 3 : O.tier || 0]); pe.visible = !0, pe.position.copy(_e), pe.userData.base = Math.max(.1, _e.y + .58), !O.clip && !ue && pe.scale.setScalar(1.45), O.clip && (O.ammo = Math.max(0, Math.min(O.clip, O.ammo || 0)), O.reserve = Math.max(0, Math.min(reserveLimit, O.reserve ?? O.clip))), Gn.push({ mesh: pe, item: O }), l.add(pe); }
         // Place a small selection of discoverable floor loot beside existing world caches.
@@ -9168,6 +9172,15 @@ void main() {
             const site=Ke[index];
             const point=Gt(site.x+1.3, site.y, site.z+.8);
             J(weaponLoot(Ja[index%Ja.length], index%6===0?1:0),point);
+        }
+        // Local obstacle avoidance for unarmed loot-seekers. Replan on a short cadence.
+        function steerLoot(bot,direction,step){
+            const speed=direction.length();if(speed<.05)return;
+            const heading=Math.atan2(direction.x,direction.z),side=bot.lootSide||(bot.lootSide=bot.team%2?1:-1);
+            const nearby=_.filter(box=>!box.gone&&box.y+box.h/2>bot.p.y+.42&&box.y-box.h/2<bot.p.y+1.8&&Math.abs(bot.p.x-box.x)<box.w/2+3&&Math.abs(bot.p.z-box.z)<box.d/2+3);
+            const blocked=(dx,dz)=>[.55,1.2,2.2].some(distance=>nearby.some(box=>Math.abs(bot.p.x+dx*distance-box.x)<box.w/2+.36&&Math.abs(bot.p.z+dz*distance-box.z)<box.d/2+.36));
+            for(const offset of [0,.55,-.55,1.1,-1.1,1.65,-1.65,Math.PI]){const angle=heading+side*offset,dx=Math.sin(angle),dz=Math.cos(angle);if(!blocked(dx,dz)){direction.set(dx*speed,0,dz*speed);return;}}
+            if(bot.on&&!(bot.lootJumpAt>x)){bot.v.y=6;bot.lootJumpAt=x+1;bot.lootSide=-side;}
         }
         function botAcquire(bot,step){
             if(bot.weapon&&(bot.mag>0||bot.reserve>0))return true;
@@ -9181,7 +9194,7 @@ void main() {
                 if(target){const item=target.item;Gn.splice(Gn.indexOf(target),1);l.remove(target.mesh);bot.weapon=item.name;bot.mag=item.ammo;bot.reserve=item.reserve;bot.loadoutVersion++;bot.brain=0;bot.model.userData.equip(item.name);return true;}
                 cache.visible=false;const base=cache.position.clone().add(Gt(.75,-.35,0));J(weaponLoot(Ja[Math.floor(Math.random()*Ja.length)],1),base);J({name:"Shield",ammo:1,tier:0},base.clone().add(Gt(-1.5,0,0)));
             }}
-            const storm=ot>0&&Math.hypot(bot.p.x-Q,bot.p.z-le)>Math.max(2,fe*.85),goal=storm?Gt(Q,bot.p.y,le):point||Gt(Q,bot.p.y,le),direction=goal.clone().sub(bot.p);direction.y=0;direction.clampLength(0,5);Ui(bot,direction,step);if(direction.lengthSq()>.01)bot.model.rotation.y=Math.atan2(direction.x,direction.z);bot.model.userData.pose(x,bot.on?"run":"jump",Math.min(1,Math.hypot(bot.v.x,bot.v.z)/6),{});return false;
+            const storm=ot>0&&Math.hypot(bot.p.x-Q,bot.p.z-le)>Math.max(2,fe*.85),goal=storm?Gt(Q,bot.p.y,le):point||Gt(Q,bot.p.y,le),direction=goal.clone().sub(bot.p);direction.y=0;direction.clampLength(0,5);steerLoot(bot,direction,step);Ui(bot,direction,step);if(direction.lengthSq()>.01)bot.model.rotation.y=Math.atan2(direction.x,direction.z);bot.model.userData.pose(x,bot.on?"run":"jump",Math.min(1,Math.hypot(bot.v.x,bot.v.z)/6),{});return false;
         }
         function X() { let O = Gn.find(pe => pe.item.name === "Keycard" && pe.mesh.position.distanceTo(ae) < 3); if (O)
             return { ...O, label: "Pick up keycard" }; if (!Oe.gone && Oe.mesh.position.distanceTo(ae) < 3.5)
@@ -9235,11 +9248,11 @@ void main() {
         function Re(O) { H = (O + 5) % 5, ee = ye[H].name === "Empty", P = 0; }
         function Ue() { const item=ye[H]; if(item.clip && P<=0 && !ee && item.ammo<item.clip){ if(item.reserve>0){P=reloadDuration(item);c(360,.08);}else j("No reserve ammo · Open a cache"); } }
         function Ye(O) { ie("p4") && Re(H - 1), ie("p5") && Re(H + 1); for (let nt = 0; nt < 5; nt++)
-            ie("Digit" + (nt + 1)) && Re(nt); if ((ie("KeyF") || ie("p3")) && (ee = !ee, P = 0), (ie("KeyZ") || ie("p13")) && ye[H].name !== "Empty" && (J(ye[H], ae), ye[H] = { name: "Empty", ammo: 0 }, Re(H)), ie("KeyQ") || ie("p8")) {
+            ie("Digit" + (nt + 1)) && Re(nt); if ((ie("KeyF") || ie("p3")) && (ee = !ee, P = 0), N!=="warmup" && (ie("KeyZ") || ie("p13")) && ye[H].name !== "Empty" && (J(ye[H], ae), ye[H] = { name: "Empty", ammo: 0 }, Re(H)), ie("KeyQ") || ie("p8")) {
             let nt = (H + 1) % 5;
             [ye[nt], ye[H]] = [ye[H], ye[nt]], Re(nt);
         } if (P > 0 && (P -= O, P <= 0 && (()=>{const item=ye[H];const rounds=Math.min(item.clip-item.ammo,item.reserve||0);item.ammo+=rounds;item.reserve-=rounds;P=0;})()), ie("KeyE") || ie("p2")) {
-            let nt = X();
+            let nt = N==="warmup"?null:X();
             nt ? ge(nt) : Ue();
         }
         else
@@ -9253,7 +9266,7 @@ void main() {
             oe[nt] < 100 && (oe[nt] = Math.min(100, oe[nt] + 50), h.hit(ae, "heal"), _e.ammo--, c(620, .33), oe.cool = .55);
             if(_e.ammo<=0){ye[H]={name:"Empty",ammo:0};Re(H);}
             return;
-        } ee || _e.ammo--, oe.cool = ee ? .45 : _e.delay, W = .09, ee ? D = .42 : B = Math.min(.06, B + (_e.name === "Nova" ? .042 : .014)); let ue = ae.clone().add(Gt(0, Ve ? .96 : 1.25, 0)), Fe = li(f.position, f.getWorldDirection(Gt()), 180, oe).point.clone().sub(ue).normalize(), { hit: we, point: ze } = li(ue, Fe, ee ? 3.6 : 180, oe); ee || De(oe.model.userData.muzzle?.() || ue, ze, _e.tier === 3 ? 16764215 : 5241599, _e.name), !we?.model && we && h.hit(ze, ee ? "harvest" : "surface"), ee && c(95, .055), we?.model ? vn(we, ee ? 40 : Math.round(_e.power * (1 + .15 * (_e.tier || 0))), oe) : we?.tree && ee ? (we.gone = !0, we.mesh && (we.mesh.visible = !1), fn.add(20, "wood"), se = "+20", ve = .45) : we?.plan && (we.plan.hp -= ee ? 60 : _e.power, we.plan.hp <= 0 && Di(we.plan)); }
+        } ee || _e.ammo--, oe.cool = ee ? .45 : _e.delay, W = .09, ee ? D = .42 : B = Math.min(.06, B + (_e.name === "Nova" ? .042 : .014)); let ue = ae.clone().add(Gt(0, Ve ? .96 : 1.25, 0)), Fe = li(f.position, f.getWorldDirection(Gt()), 180, oe).point.clone().sub(ue).normalize(), { hit: we, point: ze } = li(ue, Fe, ee ? 3.6 : 180, oe); ee || De(oe.model.userData.muzzle?.() || ue, ze, _e.tier === 3 ? 16764215 : 5241599, _e.name), !we?.model && we && h.hit(ze, ee ? "harvest" : "surface"), ee && c(95, .055), N==="warmup"&&!we?.plan ? null : we?.model ? vn(we, ee ? 40 : Math.round(_e.power * (1 + .15 * (_e.tier || 0))), oe) : we?.tree && ee ? (we.gone = !0, we.mesh && (we.mesh.visible = !1), fn.add(20, "wood"), se = "+20", ve = .45) : we?.plan && (we.plan.hp -= ee ? 60 : _e.power, we.plan.hp <= 0 && Di(we.plan)); }
         let Ve = !1, Be = !1, ot = 0, at = 0, Tt = Gt();
         function St(O) { if (!s.modern || O.lengthSq() < .2 || ae.y < 0)
             return !1; let _e = ae.clone().addScaledVector(O.clone().normalize(), .84), ue = _.filter(pe => !pe.gone && Math.abs(_e.x - pe.x) < pe.w / 2 + .31 && Math.abs(_e.z - pe.z) < pe.d / 2 + .31); for (let pe of ue) {
@@ -9262,12 +9275,13 @@ void main() {
                 return ae.copy(_e).y = Fe, oe.v.y = 0, !0;
         } return !1; }
         function lt(O) { x += O;
-        if(ie("Tab")||ie("p12")&&!$){if(me)closeMap();else openMap();}
+        if(ie("Tab")||ie("p12")&&(!$||me)){if(me)closeMap();else openMap();}
         const mapInput=me;
         if(me){let [mx,mz]=Ys(0);if(Math.abs(mx)+Math.abs(mz)>.02){mapUsingPad=true;mapCursor.x=Ju(mapCursor.x+mx*O*110,-150,150);mapCursor.z=Ju(mapCursor.z+mz*O*110,-150,150);}if(ie("p0")||ie("Enter"))setMarker(mapCursor.x,mapCursor.z);if(ie("p2")||ie("Delete"))marker=null;if(ie("p1"))closeMap();}
-        let [_e,ue]=Ys(2);if(!me)It(_e*O*3.2,ue*O*2.2); let pe = Gt(-Math.sin(I), 0, -Math.cos(I)), Fe = Gt(Math.cos(I), 0, -Math.sin(I)), [we, ze] = Ys(0), nt = pe.clone().multiplyScalar(+te("KeyW") - te("KeyS") - ze).addScaledVector(Fe, +te("KeyD") - te("KeyA") + we).clampLength(0, 1); if(me)nt.set(0,0,0); let Le = !me && !mapInput && !fn.editing && (ie("Space") || ie("p0")); if (!me && !mapInput && ie("p10") && (Be = !Be), !me && !mapInput && (ie("p11") || ie("KeyC")) && (Ve = !Ve, s.modern && Ve && oe.on && Math.hypot(oe.v.x, oe.v.z) > 7 ? (at = .72, Tt.set(oe.v.x, 0, oe.v.z).normalize()) : at = 0), N === "warmup") {
+        let [_e,ue]=Ys(2);if(!me&&!mapInput)It(_e*O*3.2,ue*O*2.2); let pe = Gt(-Math.sin(I), 0, -Math.cos(I)), Fe = Gt(Math.cos(I), 0, -Math.sin(I)), [we, ze] = Ys(0), nt = pe.clone().multiplyScalar(+te("KeyW") - te("KeyS") - ze).addScaledVector(Fe, +te("KeyD") - te("KeyA") + we).clampLength(0, 1); if(me||mapInput)nt.set(0,0,0); let Le = !me && !mapInput && !fn.editing && (ie("Space") || ie("p0")); if (!me && !mapInput && ie("p10") && (Be = !Be), !me && !mapInput && (ie("p11") || ie("KeyC")) && (Ve = !Ve, s.modern && Ve && oe.on && Math.hypot(oe.v.x, oe.v.z) > 7 ? (at = .72, Tt.set(oe.v.x, 0, oe.v.z).normalize()) : at = 0), N === "warmup") {
             if(Le&&oe.on)oe.v.y=8;Ui(oe,nt.multiplyScalar(Be||te("ShiftLeft")?9:6),O);ae.x=Ju(ae.x,stagingX-15,stagingX+15);ae.z=Ju(ae.z,stagingZ-15,stagingZ+15);
-            if(!me&&(te("m0")||te("p7"))&&oe.cool<=0){D=.42;oe.cool=.48;c(95,.055);}
+            if(!me&&!mapInput&&o.build&&(ie("KeyB")||ie("p1"))){fn.cancel();$=!$;P=0;}
+            A=!me&&!mapInput&&!$&&!ee&&!!ye[H].clip&&(te("m2")||te("p6"));
             for(const bot of be){if(bot===oe||bot.boss)continue;const angle=x*.23+bot.team*1.9+be.indexOf(bot),target=Gt(stagingX+Math.cos(angle)*8,stagingY,stagingZ+Math.sin(angle)*8),dir=target.sub(bot.p);dir.y=0;dir.clampLength(0,3.3);Ui(bot,dir,O);if(dir.lengthSq()>.02)bot.model.rotation.y=Math.atan2(dir.x,dir.z);bot.model.userData.pose(x,"run",.45,{});}
             if(x>=warmupSeconds)startBus();
         }
@@ -9288,7 +9302,7 @@ void main() {
             let pt = ae.y < 0 ? 4 : Ve ? 2.8 : A ? 4 : Be || te("ShiftLeft") ? 9 : 6;
             Ge.distance += Ui(oe, nt.multiplyScalar(pt), O);
         } if(busTime>=0){busTime+=O;for(const bot of be){if(bot!==oe&&!bot.boss&&bot.hp>0)deployBot(bot,O);}}
-        markerBeam.visible=!!marker&&N!=="warmup";let je = N !== "land" && N !== "warmup"; d(x, N, ae, I, busTime, be.slice(1),busX(busTime),busZ(busTime),routeAngle), oe.model.rotation.y = I + Math.PI, B *= Math.exp(-12 * O), Z += ((A ? 1 : 0) - Z) * .23, f.rotation.set(z + B, I, 0, "YXZ"); let yn = ae.clone().add(Gt(0, Ve ? 1.1 : 1.6, 0)), rc = f.getWorldDirection(Gt()).multiplyScalar(je ? -7 : -3.35 + Z * 1.64).addScaledVector(Fe, je ? 0 : .78 - Z * .19), yd = rc.length(), kl = li(yn, rc.normalize(), yd).range; for(let step=.16;step<kl;step+=.16){const cx=yn.x+rc.x*step,cy=yn.y+rc.y*step,cz=yn.z+rc.z*step;if(cy<m(cx,cz)+.15){kl=step;break;}} f.position.copy(yn).addScaledVector(rc, Math.max(.05, kl - .12)), f.position.y = Math.max(f.position.y, m(f.position.x, f.position.z) + .19), oe.model.visible = kl > 1.1 && N !== "flight", N === "flight" && (f.position.copy(ae).addScaledVector(f.getWorldDirection(Gt()),-13).add(Gt(0,1.2,0)), f.lookAt(ae.x,ae.y+1.2,ae.z)), f.fov += ((A ? ye[H].zoom || 50 : 67) - f.fov) * .18, f.aspect = innerWidth / innerHeight, f.updateProjectionMatrix(), as.visible = $ && !me && N==="land", N!=="land" || me || mapInput || ($ ? Xr(O, pe) : Ye(O)); let oc = Math.hypot(oe.v.x, oe.v.z) / 7, Md = je ? (N==="drop"?"freefall":"glide") : ae.y < 0 ? "swim" : oe.on ? Ve ? "crouch" : ee ? "tool" : W > 0 ? "fire" : A ? "aim" : oc > .04 ? "run" : "idle" : "jump", Gl = ye[H].name; oe.model.userData.equip(je ? null : $ ? "Blueprint" : ee ? "Tool" : Gl === "Empty" ? null : Gl), oe.model.userData.pose(x, Md, Math.min(oc, 1), { pitch: z, aim: Z, fire: ee ? 0 : Math.max(0, W / .09), reload: Math.max(0, P / (ye[H].clip?reloadDuration(ye[H]):1)), swing: Math.max(0, D / .42), strafe: oe.v.dot(Fe) / 9, backward: Math.max(0, -oe.v.dot(pe) / 9) }), D -= O, h.update(O, ae, N, oc * 7, ae.y < 0), Gn.forEach(({ mesh: pt }, bd) => { pt.rotation.y = x * 2, pt.position.y = pt.userData.base + .12 * Math.sin(x * 3 + bd); }), k -= O, ve -= O, W -= O, N === "land" && (ot += O), He(O); let Hl = Math.floor(ot / 30); he = 30 - ot % 30; let jr = Math.min(1, (Hl + Math.max(0, 1 - he / 20)) / 5); fe = Math.max(2, 165 * (1 - jr)), Q = Math.cos(L) * jr * 30, le = Math.sin(L) * jr * 30, st.material.opacity = Math.hypot(ae.x - Q, ae.z - le) > fe ? .52 : Math.min(.35, .08 + jr * .4), st.position.set(Q, 30, le), st.scale.set(fe, 1, fe); st.visible=ot>0;
+        markerBeam.visible=!!marker&&N!=="warmup";let je = N !== "land" && N !== "warmup"; d(x, N, ae, I, busTime, be.slice(1),busX(busTime),busZ(busTime),routeAngle), oe.model.rotation.y = I + Math.PI, B *= Math.exp(-12 * O), Z += ((A ? 1 : 0) - Z) * .23, f.rotation.set(z + B, I, 0, "YXZ"); let yn = ae.clone().add(Gt(0, Ve ? 1.1 : 1.6, 0)), rc = f.getWorldDirection(Gt()).multiplyScalar(je ? -7 : -3.35 + Z * 1.64).addScaledVector(Fe, je ? 0 : .78 - Z * .19), yd = rc.length(), kl = li(yn, rc.normalize(), yd).range; for(let step=.16;step<kl;step+=.16){const cx=yn.x+rc.x*step,cy=yn.y+rc.y*step,cz=yn.z+rc.z*step;if(cy<m(cx,cz)+.15){kl=step;break;}} f.position.copy(yn).addScaledVector(rc, Math.max(.05, kl - .12)), f.position.y = Math.max(f.position.y, m(f.position.x, f.position.z) + .19), oe.model.visible = kl > 1.1 && N !== "flight", N === "flight" && (f.position.copy(ae).addScaledVector(f.getWorldDirection(Gt()),-13).add(Gt(0,1.2,0)), f.lookAt(ae.x,ae.y+1.2,ae.z)), f.fov += ((A ? ye[H].zoom || 50 : 67) - f.fov) * .18, f.aspect = innerWidth / innerHeight, f.updateProjectionMatrix(), as.visible = $ && !me && (N==="land"||N==="warmup"), (N!=="land"&&N!=="warmup") || me || mapInput || ($ ? Xr(O, pe) : Ye(O)); let oc = Math.hypot(oe.v.x, oe.v.z) / 7, Md = je ? (N==="drop"?"freefall":"glide") : ae.y < 0 ? "swim" : oe.on ? Ve ? "crouch" : ee ? "tool" : W > 0 ? "fire" : A ? "aim" : oc > .04 ? "run" : "idle" : "jump", Gl = ye[H].name; oe.model.userData.equip(je ? null : $ ? "Blueprint" : ee ? "Tool" : Gl === "Empty" ? null : Gl), oe.model.userData.pose(x, Md, Math.min(oc, 1), { pitch: z, aim: Z, fire: ee ? 0 : Math.max(0, W / .09), reload: Math.max(0, P / (ye[H].clip?reloadDuration(ye[H]):1)), swing: Math.max(0, D / .42), strafe: oe.v.dot(Fe) / 9, backward: Math.max(0, -oe.v.dot(pe) / 9) }), D -= O, h.update(O, ae, N, oc * 7, ae.y < 0), Gn.forEach(({ mesh: pt }, bd) => { pt.rotation.y = x * 2, pt.position.y = pt.userData.base + .12 * Math.sin(x * 3 + bd); }), k -= O, ve -= O, W -= O, N === "land" && (ot += O), He(O); let Hl = Math.floor(ot / 30); he = 30 - ot % 30; let jr = Math.min(1, (Hl + Math.max(0, 1 - he / 20)) / 5); fe = Math.max(2, 165 * (1 - jr)), Q = Math.cos(L) * jr * 30, le = Math.sin(L) * jr * 30, st.material.opacity = Math.hypot(ae.x - Q, ae.z - le) > fe ? .52 : Math.min(.35, .08 + jr * .4), st.position.set(Q, 30, le), st.scale.set(fe, 1, fe); st.visible=ot>0;
         for(let pt of $e()){pt.cool-=O;pt.shadow.visible=pt.on&&pt.p.y>0&&pt.model.visible;pt.shadow.position.copy(pt.p).y+=.025;if(N!=="warmup"&&pt.deploy==="land"){if(pt!==oe&&(pt.boss||botAcquire(pt,O)))Yr(pt,O);if(ot>0&&Math.hypot(pt.p.x-Q,pt.p.z-le)>=fe&&x>=(pt.stormTick||0)){vn(pt,3+Hl*3);pt.stormTick=x+1;}}} for (; Xe[0]?.until < x;) {
             let { line: pt } = Xe.shift();
             l.remove(pt), pt.geometry.dispose(), pt.material.dispose();
@@ -9313,9 +9327,9 @@ void main() {
             if(me&&mapUsingPad){S.strokeStyle="#fff";S.lineWidth=1.4;S.beginPath();S.arc(150+mapCursor.x,150+mapCursor.z,6,0,Math.PI*2);S.stroke();}
             S.translate(150 + ae.x, 150 + ae.z), S.rotate(-I), S.beginPath(), S.moveTo(0, -12), S.lineTo(8, 9), S.lineTo(0, 5), S.lineTo(-8, 9), S.fillStyle = "white", S.fill(), S.restore(), M(".stats").innerHTML = Ge.kills + " ELIMS" + (o.build ? " \xB7 " + fn.supplies + " MATERIALS" : "") + (K ? " \xB7 KEYCARD" : "") + '<div class="bar" style="--tone:#24b8ff;--value:' + oe.shield + '%">\u25C7 ' + oe.shield + '</div><div class="bar" style="--tone:#48d13d;--value:' + oe.hp + '%">+ ' + oe.hp + "</div>";
             let ue = ee ? "Tool" : ye[H].name;
-            M(".belt").innerHTML = ($ ? fn.label : P > 0 ? "RELOADING" : ue.toUpperCase() + (!ee && ye[H].clip ? " · " + ye[H].ammo + " / " + (ye[H].reserve||0) : "")) + "<br>" + ($ ? nx : ye).map((Le, je) => '<span class="' + (($ ? fn.piece === je : H === je && !ee) ? "selected" : "") + '">' + ($ ? Le : Le.name === "Empty" ? "\u2014" : '<img alt="' + Le.name + '" src="' + e[Le.name] + '"><i>' + "\u2605".repeat(Le.tier || 0) + "</i>") + ($ ? "<br>" + (et ? ["RT", "RB", "LT", "LB"][je] : je + 1) : Le.name==="Empty"?"":Le.ammo) + "</span>").join("") + "<br>" + (et ? "X Use \xB7 Y Tool \xB7 Menu" : "E Use \xB7 F Tool \xB7 Esc Menu") + (o.build ? " \xB7 B Build" : ""), M(".aim").textContent = N !== "land" ? "" : ve > 0 ? se : A ? "\xB7" : "+", Ee(), M(".aim").style.color = ve > 0 ? "#ffed23" : "white";
+            M(".belt").innerHTML = ($ ? fn.label : P > 0 ? "RELOADING" : ue.toUpperCase() + (!ee && ye[H].clip ? " · " + ye[H].ammo + " / " + (ye[H].reserve||0) : "")) + "<br>" + ($ ? nx : ye).map((Le, je) => '<span class="' + (($ ? fn.piece === je : H === je && !ee) ? "selected" : "") + '">' + ($ ? Le : Le.name === "Empty" ? "\u2014" : '<img alt="' + Le.name + '" src="' + e[Le.name] + '"><i>' + "\u2605".repeat(Le.tier || 0) + "</i>") + ($ ? "<br>" + (et ? ["RT", "RB", "LT", "LB"][je] : je + 1) : Le.name==="Empty"?"":Le.ammo) + "</span>").join("") + "<br>" + (et ? "X Use \xB7 Y Tool \xB7 Menu" : "E Use \xB7 F Tool \xB7 Esc Menu") + (o.build ? " \xB7 B Build" : ""), M(".aim").textContent = N !== "land" && N !== "warmup" ? "" : ve > 0 ? se : A ? "\xB7" : "+", Ee(), M(".aim").style.color = ve > 0 ? "#ffed23" : "white";
             let pe = et && /dualsense|054c|wireless controller/i.test(et.id), Fe = et ? pe ? "\xD7" : "A" : "SPACE", we = X(), ze = we ? (et ? pe ? "\u25A1" : "X" : "E") + "  \u2022  " + we.label : "";
-            M(".hint").textContent = N==="warmup" ? "PRACTICE · MOVE / JUMP / SWING" : N === "flight" ? (busTime<1?"DOORS OPENING":Fe+"  •  JUMP / AUTO DROP IN "+Math.max(0,Math.ceil(flightSeconds-busTime))) : N === "drop" ? Fe + "  \u2022  DEPLOY GLIDER" : N === "glide" ? "GLIDING" : ze || (Math.hypot(ae.x - Q, ae.z - le) >= fe ? "INSIDE STORM" : "");
+            M(".hint").textContent = N==="warmup" ? (o.build?"PRACTICE · WEAPONS / BUILDING · RESETS ON DEPARTURE":"PRACTICE · WEAPONS · RESETS ON DEPARTURE") : N === "flight" ? (busTime<1?"DOORS OPENING":Fe+"  •  JUMP / AUTO DROP IN "+Math.max(0,Math.ceil(flightSeconds-busTime))) : N === "drop" ? Fe + "  \u2022  DEPLOY GLIDER" : N === "glide" ? "GLIDING" : ze || (Math.hypot(ae.x - Q, ae.z - le) >= fe ? "INSIDE STORM" : "");
             let nt = Math.min(a.max, a.previous + (Ge[a.key] || 0));
             for (M(".help").textContent = a.label + "   " + Math.floor(nt) + " / " + a.max; re[0]?.until < x;)
                 re.shift();
