@@ -1,6 +1,6 @@
 ## Operation Ascension · Next 08
 
-Verify production / and /play serve next-08 and compare all three asset hashes. Then test multi-floor navigation, sustained unarmed recovery, spectator switching and consecutive games before expanding animation. Preserve local progress and practice reset.
+Production / and /play served next-08. All three asset hashes matched 1499d73. Chromium reached waiting island with live responses transported via curl after direct browser ERR_EMPTY_RESPONSE. Test multi-floor navigation, sustained unarmed recovery, spectator switching and consecutive games before expanding animation. Preserve local progress and practice reset.
 
 ---
 
