@@ -1,5 +1,6 @@
 """Seeded AI checks. Run python tests/ai.py with Playwright and CHROME set.
 The observer restores player vitality each tick. Natural runs use an idle player.
+Early death means elimination within eight seconds of depletion. Survivors are censored.
 Neither measures render performance. The instrumented bundle exists only in memory.
 """
 import argparse
@@ -14,9 +15,18 @@ DRIVER = """
 const bots = be.filter(b => b !== oe && !b.boss);
 const samples = bots.map(b => ({
     origin: b.p.clone(), stationary:0, stalled:false, landed:false,
-    rearmed:false, empty:false, armed:false, lastAmmo:0, version:0, shots:0
+    emptySince:null, armed:false, lastAmmo:0, version:0, shots:0
 }));
+// Each depletion ends at recovery, death, or the observation cutoff.
+const episodes = [];
+function closeEpisode(index, outcome) {
+    const sample = samples[index];
+    const duration = frame - sample.emptySince;
+    episodes.push({bot:index+1, outcome, seconds:Math.round(duration / 6) / 10});
+    sample.emptySince = null;
+}
 const tickStart=performance.now();
+let armedAt90 = null;
 let frame = 0;
 for (; frame < config.seconds * 60 && !ne; frame++) {
     if (config.observer) {
@@ -29,9 +39,14 @@ for (; frame < config.seconds * 60 && !ne; frame++) {
         if (!Number.isFinite(bot.p.x + bot.p.z + bot.p.y + bot.hp)) throw Error("Invalid bot state");
         if (bot.deploy !== "land") return;
         sample.landed = true;
-        if (sample.armed && !bot.weapon && bot.hp>0) sample.empty=true;
+        const usable = bot.weapon && bot.mag + bot.reserve > 0;
+        if (sample.emptySince !== null) {
+            if (bot.hp <= 0) closeEpisode(index, frame - sample.emptySince < 480 ? "earlyDeath" : "death");
+            else if (usable) closeEpisode(index, "recovered");
+        } else if (sample.armed && !usable && bot.hp > 0) {
+            sample.emptySince = frame;
+        }
         if (bot.weapon) {
-            if (sample.empty) sample.rearmed=true;
             sample.armed = true;
             const ammo = bot.mag + bot.reserve;
             if (sample.version === bot.loadoutVersion && sample.lastAmmo > ammo)
@@ -45,16 +60,22 @@ for (; frame < config.seconds * 60 && !ne; frame++) {
             sample.origin.copy(bot.p);
         } else if (++sample.stationary >= 480) sample.stalled = true;
     });
+    if (frame + 1 === 90 * 60) armedAt90 = samples.filter(b => b.armed).length;
 }
+samples.forEach((sample, index) => {
+    if (sample.emptySince !== null) closeEpisode(index, "survivor");
+});
 const live = bots.filter(b => b.hp > 0);
 window.stats = {
     tickMs: Math.round((performance.now()-tickStart)*1000/frame)/1000,
     seconds: Math.round(frame / 60), bots:bots.length,
     landed:samples.filter(b => b.landed).length,
-    armed:samples.filter(b => b.armed).length,
+    armedAt90, armed:samples.filter(b => b.armed).length,
     stalled:samples.filter(b => b.stalled).length,
-    depleted:samples.filter(b=>b.empty).length,rearmed:samples.filter(b=>b.rearmed).length,
-    alive:live.length, unarmed:live.filter(b => !b.weapon).length,
+    depleted:new Set(episodes.map(e => e.bot)).size,
+    rearmed:new Set(episodes.filter(e => e.outcome === "recovered").map(e => e.bot)).size,
+    episodes,
+    alive:live.length, unarmed:live.filter(b => !b.weapon || b.mag + b.reserve <= 0).length,
     shots:samples.reduce((sum,b) => sum+b.shots, 0),
     hits:window.hits, resolved:ne, place:window.result?.place
 };
@@ -118,6 +139,9 @@ def main():
                     if args.seconds >= 65 and config["observer"]:
                         assert result["landed"] == result["bots"], "Deployment failed"
                         assert result["armed"] and result["shots"] and result["hits"], "No combat"
+                        if args.seconds >= 90 and size == 1 and seed in (7, 31, 97):
+                            acquired = result["armedAt90"] if result["armedAt90"] is not None else result["armed"]
+                            assert acquired == result["bots"], "Incomplete solo acquisition by 90 seconds"
                     if args.seconds >= 300:
                         assert result["resolved"] and result["place"], "No result"
         browser.close()

@@ -124,8 +124,16 @@ function createBotNavigation(boxes, ground) {
     }
 
     return function navigate(bot, goal, velocity, time) {
-        const p = bot.p, speed = velocity.length();
-        if (speed < .1) return false;
+        const p = bot.p;
+        let speed = velocity.length();
+        if (speed < .1) {
+            // Vertically aligned floors have no initial horizontal heading.
+            // Only restart travel when a distinct walkable level is present.
+            if (distance(p, goal) > .1 || Math.abs(goal.y - p.y) < 1.4) return false;
+            index(time);
+            if (Math.abs(floorAt(goal) - p.y) < 1.4) return false;
+            speed = 5;
+        }
         let route = routes.get(bot);
         if (!route || distance(goal, route.goal) > 2 || Math.abs(goal.y-route.goal.y) > 1.4 || time - route.last > .8) {
             route = {goal:{x:goal.x,y:goal.y,z:goal.z}, mark:p.clone(), since:time, next:0, path:[]};

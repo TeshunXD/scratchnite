@@ -9293,6 +9293,10 @@ void main() {
         function dropCombatLoot(entity){
             if(entity.boss){J({name:"Keycard"},entity.p);return;}
             if(entity===oe){for(const [index,item] of ye.entries())if(item.name!=="Empty")J({...item},entity.p.clone().add(Gt(index*.45,0,0)));return;}
+            if(entity.backup){
+                J(entity.backup,entity.p.clone().add(Gt(.55,0,0)));
+                entity.backup=null;
+            }
             const kit=Ja.find(item=>item.name===entity.weapon);if(kit)J({...kit,tier:entity.tier||0,ammo:entity.mag,reserve:entity.reserve},entity.p);
         }
         function vn(O, _e, ue) { if(N==="warmup"||O.deploy!=="land"||O.hp<=0)return; let pe = Math.min(O.hp + O.shield, _e); O.hp -= Math.max(0, _e - O.shield), O.shield = Math.max(0, O.shield - _e); let Fe = O.p.clone().add(Gt(0, 1.15, 0)); h.hit(Fe, O.hp <= 0 ? "elimination" : O.shield > 0 ? "shield" : "hit"), O === oe && (ls = null, k = .45, ue && (ls = Math.atan2(ue.p.x - ae.x, ae.z - ue.p.z))), ue === oe && (Ge.damage += pe, se = "\xD7", cs.push({ point: Fe, amount: pe, until: x + .7, shield: O.shield > 0 }), ve = .38, O.hp <= 0 && Ge.kills++), O.hp <= 0 && (O.model.visible = O.shadow.visible = !1, re.push({ until: x + 4, text: ue ? ue.name + " eliminated " + O.name : O.name + " lost to the storm" }), dropCombatLoot(O), O.boss ? j("Warden down \xB7 Keycard dropped") : ue === oe && j("Elimination  +50 XP")); }
@@ -9319,9 +9323,45 @@ void main() {
             for(const offset of [0,.55,-.55,1.1,-1.1,1.65,-1.65,Math.PI]){const angle=heading+side*offset,dx=Math.sin(angle),dz=Math.cos(angle);if(!blocked(dx,dz)){direction.set(dx*speed,0,dz*speed);return;}}
             if(bot.on&&!(bot.lootJumpAt>x)){bot.v.y=6;bot.lootJumpAt=x+1;bot.lootSide=-side;}
         }
+        function equipBotLoot(bot,item){
+            bot.weapon=item.name;
+            bot.mag=item.ammo;
+            bot.reserve=item.reserve;
+            bot.tier=item.tier;
+            bot.loadoutVersion++;
+            bot.brain=0;
+            bot.lootTarget=null;
+            bot.model.userData.equip(item.name);
+        }
+        function carryNearbyLoot(bot){
+            // Give landing players first access. Later, collect only in passing.
+            if(bot.backup || ot<20 || x<bot.scanAfter)return;
+            bot.scanAfter=x+.32;
+            for(const entry of Gn){
+                const {item,mesh}=entry;
+                if(!item.clip || !item.ammo || mesh.position.distanceToSquared(bot.p)>6.25)continue;
+                const origin=bot.p.clone().add(Gt(0,1.1,0));
+                const ray=mesh.position.clone().sub(origin),range=ray.length();
+                if(range>.01 && li(origin,ray.normalize(),range).hit)continue;
+                Gn.splice(Gn.indexOf(entry),1);
+                l.remove(mesh);
+                bot.backup=item;
+                break;
+            }
+        }
         function botAcquire(bot,step){
-            // A bot on its last magazine can detour to close supplies while it still has rounds.
-            if(bot.weapon && bot.reserve>0)return true;
+            if(bot.weapon && bot.mag+bot.reserve>0)carryNearbyLoot(bot);
+            if(bot.backup){
+                if(bot.mag+bot.reserve===0){
+                    equipBotLoot(bot,bot.backup);
+                    bot.backup=null;
+                    bot.cool=Math.max(bot.cool,.38);
+                }
+                return true;
+            }
+            const stocking=bot.weapon && bot.reserve>0;
+            if(stocking && (!bot.mag || bot.reserve>Ku[bot.weapon].clip || ot<20 || x<bot.nextStockCheck))return true;
+            if(stocking)bot.nextStockCheck=x+.4;
             const armed=bot.weapon && bot.mag>0;
             if(bot.weapon && !armed){
                 bot.weapon=null;
@@ -9331,7 +9371,7 @@ void main() {
             const safeRadius=ot>0?Math.max(2,fe*.85):Infinity;
             const retreat=Math.hypot(bot.p.x-Q,bot.p.z-le)>safeRadius;
             if(armed && retreat)return true;
-            let target=null,cache=null,best=armed?14:Infinity;
+            let target=null,cache=null,best=stocking?10:armed?14:Infinity;
             function cost(object){
                 if(bot.lootIgnore?.get(object)>x)return Infinity;
                 const point=object.position;
@@ -9341,7 +9381,8 @@ void main() {
                 return distance+Math.abs(point.y-bot.p.y)*2;
             }
             for(const entry of Gn){
-                if(!entry.item.clip || entry.item.ammo+entry.item.reserve<=bot.mag)continue;
+                if(!entry.item.clip || entry.item.ammo+entry.item.reserve<=0)continue;
+                if(armed && !entry.item.ammo)continue;
                 const score=cost(entry.mesh);
                 if(score<best){best=score;target=entry;}
             }
@@ -9351,6 +9392,13 @@ void main() {
                 if(score<best){best=score;cache=box;target=null;}
             }
             if(armed && !target && !cache)return true;
+            // Do not turn away from a visible opponent to shop for a spare.
+            if(armed && best>2.8 && be.some(other=>{
+                if(other.hp<=0 || other.deploy!=="land" || other.team===bot.team || other.p.distanceToSquared(bot.p)>900)return false;
+                const eye=Qa(bot.p,1.32), delta=Qa(other.p,1.05).sub(eye), distance=delta.length();
+                return li(eye,delta.normalize(),distance,bot).hit===other;
+            }))return true;
+            if(stocking)bot.nextStockCheck=x;
             let object=target?.mesh||cache,point=object?.position;
             if(object!==bot.lootTarget){bot.lootTarget=object;bot.lootSince=x;bot.lootBest=Infinity;}
             if(point){const distance=point.distanceTo(bot.p);if(distance<bot.lootBest-.4){bot.lootBest=distance;bot.lootSince=x;}if(x-bot.lootSince>4){(bot.lootIgnore??=new WeakMap()).set(object,x+15);bot.lootTarget=null;point=null;target=null;cache=null;}}
@@ -9360,17 +9408,8 @@ void main() {
                     const item=target.item;
                     Gn.splice(Gn.indexOf(target),1);
                     l.remove(target.mesh);
-                    if(armed){
-                        const previous=Ja.find(kit=>kit.name===bot.weapon);
-                        if(previous)J({...previous,ammo:bot.mag,reserve:bot.reserve,tier:bot.tier},bot.p);
-                    }
-                    bot.weapon=item.name;
-                    bot.mag=item.ammo;
-                    bot.reserve=item.reserve;
-                    bot.tier=item.tier;
-                    bot.loadoutVersion++;
-                    bot.brain=0;
-                    bot.model.userData.equip(item.name);
+                    if(armed)bot.backup=item;
+                    else equipBotLoot(bot,item);
                     return true;
                 }
                 cache.visible=false;

@@ -31,7 +31,7 @@ function climb(sign, stalled) {
     for(let tick=0;tick<900 && goals.length;tick++){
         const goal=goals[0];
         const v=new Point(goal.x-p.x,0,goal.z-p.z);
-        if (!v.length()) v.x=1;
+        // Directly beneath the goal the horizontal vector really is zero.
         navigate(bot,goal,v.normalize().multiplyScalar(5),tick/60);
         if(stalled && tick<66) continue;
         const x=p.x+v.x/60, z=p.z+v.z/60;
@@ -50,6 +50,11 @@ function climb(sign, stalled) {
     assert.equal(levels.size,17,'Every stair height must be traversed');
     if(stalled)assert.equal(bot.v.y,6);
 }
+// A same-level stop must not trigger the stair recovery.
+const stopped = {p:new Point(0,0,0),v:new Point(0,0,0),on:true};
+const idle = new Point(0,0,0);
+assert.equal(context.createBotNavigation([],()=>0)(stopped,new Point(0,.55,0),idle,0),false);
+assert.equal(idle.length(),0);
 climb(1,false);
 climb(-1,true);
 console.log('Stair ascent, return below deck and stalled-start recovery passed.');
