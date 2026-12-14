@@ -1,3 +1,7 @@
+## Operation Ascension · Next 10
+
+Bots scan for spares in passing after 20 seconds of ground play and can make short detours when low. Depletion tests distinguish death, recovery and survival without gear.
+
 ## Operation Ascension · Next 09
 
 Bots can seek real pickups and supply boxes before depletion. Stair routing and progress recovery have synthetic coverage. The existing Courier design now uses skeletal deformation and blended motion. Browser coverage includes a second match and simulated controller input.

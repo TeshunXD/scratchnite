@@ -1,3 +1,7 @@
+## Operation Ascension · Next 10
+
+Two of eleven Solo depletion episodes ended in death. Two of six Squad episodes ended in death. Seeded observations do not establish population rates. The observer camera sometimes intersects scenery. Next 09 hardware and visual limitations still apply.
+
 ## Operation Ascension · Next 09
 
 Only one of four depleted bots rearmed in the 90-second sample. Synthetic stairs do not cover every interior. Physical controller behavior, dedicated GPU timing and sustained 1080p frame rate remain unverified. The existing character art remains in use.

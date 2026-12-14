@@ -1,3 +1,7 @@
+## Operation Ascension · Next 10
+
+Evaluate a wider range of interiors, ammo recovery in the closing ring, and the shared character art upgrade. Physical controller and dedicated GPU checks remain open.
+
 ## Operation Ascension · Next 09
 
 Verify real building routes across more seeds and inspect depleted bots under storm pressure. Capture controller and GPU data with /?diagnostics on physical hardware. Next visual milestone is a detailed original rigged asset and broader animation coverage.

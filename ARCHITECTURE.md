@@ -1,3 +1,7 @@
+## Operation Ascension · Next 10
+
+Each regular bot can carry one actual world pickup as a spare. It leaves the loot list on collection and returns on elimination if unused. Switching consumes the spare and refreshes the AI loadout. The navigation planner now handles zero horizontal velocity for vertical goals.
+
 ## Operation Ascension · Next 09
 
 Worker loads navigation, spatial index and diagnostics before game.js. Navigation separates overlapping elevations and tracks stair transitions. Static collider queries use spatial buckets. Characters use GPU skinning with weighted joints. The optional diagnostics panel reports local device data.

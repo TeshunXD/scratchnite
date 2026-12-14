@@ -1,3 +1,10 @@
+## Operation Ascension · Next 10
+
+Passed node tests/backup.cjs (mocked visibility, collection, drop and switch) and node tests/stairs.cjs (including aligned vertical goal).
+python tests/ai.py --seconds 90 passed all six Solo observer runs. All 90 landed and acquired gear. No recorded stalls. Nine of eleven depletion events recovered, versus one of four in the prior sample. Outcomes change with route and encounter order.
+python tests/ai.py --natural --seconds 300 --sizes 4 --seeds 7 resolved both modes at 166s in fourth place. All 30 acquired gear.
+python tests/render.py passed sampled WebGL2 SwiftShader frames, results, simulated controller, replay, forced victory and lobby return.
+
 ## Operation Ascension · Next 09
 
 Passed node tests/stairs.cjs for mirrored stairs, return, lower level and recovery.

@@ -1,3 +1,7 @@
+## Operation Ascension · Next 10
+
+Include node tests/backup.cjs in the existing regression suite. Track separate depletion episodes per bot and report survival time.
+
 ## Operation Ascension · Next 09
 
 Recheck both remote heads before publishing. Run the stair, seeded AI and browser tests below (see TEST_RESULTS.md). Compare both Worker routes and all five asset hashes. Keep test instrumentation out of production.
