@@ -1,8 +1,6 @@
-# Next highest priorities
+# Next priorities
 
-1. AI loot acquisition and finite ammunition, with shared inventory semantics and deterministic tests.
-2. Spawn island practice weapons/building that reset on boarding.
-3. Character rig/animation asset upgrade with authorized assets, camera smoothing and character movement.
-4. Full visual deployment and physical controller QA.
-
-Keep changes incremental and avoid overwriting a newer branch head.
+1. Improve unarmed bot obstacle navigation, looting priorities and shared weapon rules; test loot and storm behavior across more seeds.
+2. Add spawn island practice weapons/building that reset on boarding.
+3. Upgrade character rig/animation with authorized assets, camera smoothing and movement.
+4. Full-render deployment, controller hardware and production QA.

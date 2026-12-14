@@ -1,3 +1,3 @@
 # Webnite — Operation Next Generation
 
-Next 03 builds on Next 02 (c023b756). Added shared freefall procedural pose, corrected airborne/warmup bot heading, transformed weapon tracer origins, terrain-aware camera obstruction, map input isolation, and corrected teammate-only map/HUD indicators. Worker cache version next-03. The tested game.js blob is 15ed1b0451ff9e5a66a6e75f8e703ada8cfad89a.
+Next 04 follows Next 03 (3db4448). Regular bots begin unarmed, equip actual world loot after landing, use finite magazine and reserve ammo, and drop remaining weapon on elimination. Boss retains a finite starting loadout and keycard. Increased floor loot to one weapon near each non-vault cache. Worker asset version next-04. Tested game.js blob: 344ead0e521a032d93393cf9d398f594615397f8.
