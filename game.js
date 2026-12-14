@@ -8967,7 +8967,7 @@ void main() {
         let V = S < y.seenUntil ? y.lastKnown : u(g, y, S, I, x);
         nn(V, g.p) > 1 && N.copy(ss(g.p, V)).multiplyScalar(4.45);
     } for (let V of i)
-        V !== g && V.hp > 0 && V.team === g.team && nn(V.p, g.p) < 2 && N.addScaledVector(ss(V.p, g.p), 3); y.course.length() > 2 && nn(g.p, y.previous) < .12 ? ++y.stuck >= 3 && (y.side *= -1, y.rethink = 0, y.stuck = 0, g.on && (g.v.y = 7)) : y.stuck = 0, y.previous.copy(g.p), y.course = p(g, y, N), g.brain = (nn(g.p, e.p) > 75 ? .38 : .16) + Math.random() * .08; } function M(g, y, T) { let S = Qa(g.p, 1.24), C = Qa(y.target.p, 1.05).sub(S), b = C.length(), x = Math.min(1, T - y.sightedAt), I = (.42 + b * .023) * (1.5 - .56 * x) * (g.boss ? .68 : a.ranked ? .87 : 1.15); C.x += (Math.random() * 2 - 1) * I, C.z += (Math.random() * 2 - 1) * I, C.y += (Math.random() * 2 - 1) * I * .65; let { hit: z, point: N } = s(S, C.normalize(), y.kit.range, g); z?.model && o(z, y.kit.power + (g.boss ? 4 : a.ranked ? 2 : 0), g), z?.plan && f && (z.plan.hp -= y.kit.power) <= 0 && f(z.plan), r(g.model.userData.muzzle?.() || S, N, g.boss ? 14708735 : g.team ? 16738356 : 3538941, g.weapon), y.flashUntil = T + .11, g.cool = y.kit.period * (g.boss ? .8 : 1) + Math.random() * .1, --g.mag <= 0 && g.reserve>0 && (y.reloadUntil = T + 1.7, g.cool = 1.7); } return function (y, T) { m.has(y) || m.set(y, J0(y)); let S = m.get(y); if(S.loadout!==y.loadoutVersion){S=J0(y);m.set(y,S);} let C = d(), b = C.time; if(S.reloadUntil>0&&b>=S.reloadUntil){const rounds=Math.min(S.kit.clip-y.mag,y.reserve);y.mag+=rounds;y.reserve-=rounds;S.reloadUntil=0;} if(y.mag===0&&y.reserve>0&&S.reloadUntil===0){S.reloadUntil=b+1.7;y.cool=Math.max(y.cool,1.7);} y.hp + y.shield < S.vitality && (S.lastHit = b, S.healing = 0, y.brain = 0), S.vitality = y.hp + y.shield, y.brain = (y.brain || 0) - T, (y.brain <= 0 || S.target?.hp <= 0) && w(y, S, C), S.target && y.mag>0 && S.reloadUntil===0 && y.cool <= 0 && b - S.sightedAt > (y.boss ? .18 : .38) && M(y, S, b), n(y, S.course, T); let x = S.target ? ss(y.p, S.target.p) : S.course.clone().normalize(); x.lengthSq() && (y.model.rotation.y = Math.atan2(x.x, x.z)); let I = Math.min(1, Math.hypot(y.v.x, y.v.z) / 6), z = (y.v.x * x.z - y.v.z * x.x) / 6, N = S.target ? Math.atan2(S.target.p.y - y.p.y, nn(y.p, S.target.p)) : 0, V = y.p.y < 0 ? "swim" : y.on ? S.healing ? "crouch" : I > .06 ? "run" : "idle" : "jump"; y.model.userData.pose(b, V, I, { aim: S.target ? 1 : 0, fire: Math.max(0, (S.flashUntil - b) / .11), reload: Math.max(0, (S.reloadUntil - b) / 1.7), pitch: N, strafe: Math.max(-1, Math.min(1, z)) }); }; }
+        V !== g && V.hp > 0 && V.team === g.team && nn(V.p, g.p) < 2 && N.addScaledVector(ss(V.p, g.p), 3); y.course.length() > 2 && nn(g.p, y.previous) < .12 ? ++y.stuck >= 3 && (y.side *= -1, y.rethink = 0, y.stuck = 0, g.on && (g.v.y = 7)) : y.stuck = 0, y.previous.copy(g.p), y.course = p(g, y, N), g.brain = (nn(g.p, e.p) > 75 ? .38 : .16) + Math.random() * .08; } function M(g, y, T) { let S = Qa(g.p, 1.24), C = Qa(y.target.p, 1.05).sub(S), b = C.length(), x = Math.min(1, T - y.sightedAt), I = (.42 + b * .023) * (1.5 - .56 * x) * (g.boss ? .68 : a.ranked ? .87 : 1.15); C.x += (Math.random() * 2 - 1) * I, C.z += (Math.random() * 2 - 1) * I, C.y += (Math.random() * 2 - 1) * I * .65; let { hit: z, point: N } = s(S, C.normalize(), y.kit.range, g); z?.model && o(z, y.kit.power + (g.boss ? 4 : a.ranked ? 2 : 0), g), z?.plan && f && (z.plan.hp -= y.kit.power) <= 0 && f(z.plan), r(g.model.userData.muzzle?.() || S, N, g.boss ? 14708735 : g.team ? 16738356 : 3538941, g.weapon), y.flashUntil = T + .11, g.cool = y.kit.period * (g.boss ? .8 : 1) + Math.random() * .1, --g.mag <= 0 && g.reserve>0 && (y.reloadUntil = T + 1.7, g.cool = 1.7); } return function (y, T) { m.has(y) || m.set(y, J0(y)); let S = m.get(y); if(S.loadout!==y.loadoutVersion){S=J0(y);m.set(y,S);} let C = d(), b = C.time; if(S.reloadUntil>0&&b>=S.reloadUntil){const rounds=Math.min(S.kit.clip-y.mag,y.reserve);y.mag+=rounds;y.reserve-=rounds;S.reloadUntil=0;} if(y.mag===0&&y.reserve>0&&S.reloadUntil===0){S.reloadUntil=b+1.7;y.cool=Math.max(y.cool,1.7);} y.hp + y.shield < S.vitality && (S.lastHit = b, S.healing = 0, y.brain = 0), S.vitality = y.hp + y.shield, y.brain = (y.brain || 0) - T, (y.brain <= 0 || S.target?.hp <= 0) && w(y, S, C), S.target && S.target.hp>0 && S.target.deploy==="land" && y.mag>0 && S.reloadUntil===0 && y.cool <= 0 && b - S.sightedAt > (y.boss ? .18 : .38) && M(y, S, b), n(y, S.course, T); let x = S.target ? ss(y.p, S.target.p) : S.course.clone().normalize(); x.lengthSq() && (y.model.rotation.y = Math.atan2(x.x, x.z)); let I = Math.min(1, Math.hypot(y.v.x, y.v.z) / 6), z = (y.v.x * x.z - y.v.z * x.x) / 6, N = S.target ? Math.atan2(S.target.p.y - y.p.y, nn(y.p, S.target.p)) : 0, V = y.p.y < 0 ? "swim" : y.on ? S.healing ? "crouch" : I > .06 ? "run" : "idle" : "jump"; y.model.userData.pose(b, V, I, { aim: S.target ? 1 : 0, fire: Math.max(0, (S.flashUntil - b) / .11), reload: Math.max(0, (S.reloadUntil - b) / 1.7), pitch: N, strafe: Math.max(-1, Math.min(1, z)) }); }; }
     var ju = { shield: [1682687, 8978431, 5662207], hit: [16731511, 16759890, 16773816], surface: [16760903, 16772523, 10534634], elimination: [2653951, 3407853, 16121855], harvest: [16768840, 16028210, 16449508], heal: [2883480, 10026957, 12976127], Pulse: [6999039, 10813439], Spark: [16767543, 16745779], Nova: [16543999, 12290815] };
     function ex(i) { let e = {}; function t(o, a, c) { let l = i.sampleRate, h = i.createBuffer(1, Math.ceil(l * a), l), d = h.getChannelData(0); for (let f = 0; f < d.length; f++) {
         let m = f / l, _ = Math.min(1, m * 600, (a - m) * 120);
@@ -9082,6 +9082,17 @@ void main() {
         const routeAngle=Math.random()*Math.PI*2,routeX=Math.sin(routeAngle),routeZ=Math.cos(routeAngle);
         const busDistance=time=>135-Math.min(flightSeconds,Math.max(0,time))*13.5;
         const busX=time=>routeX*busDistance(time),busZ=time=>routeZ*busDistance(time);
+        // Choose outdoor terrain rather than roofs or inaccessible interior loot.
+        function openGround(site,seed=0){
+            for(const radius of [0,3,6,10,15,21,28,36])for(let k=0;k<(radius?12:1);k++){
+                const angle=seed+k*Math.PI/6,px=Ju(site.x+Math.cos(angle)*radius,-145,145),pz=Ju(site.z+Math.sin(angle)*radius,-145,145),py=m(px,pz);
+                if(py<.6||Math.abs(m(px+1,pz)-py)>1.2||Math.abs(m(px,pz+1)-py)>1.2)continue;
+                if(_.some(box=>!box.gone&&box.y+box.h/2>py+.35&&Math.abs(px-box.x)<box.w/2+1.4&&Math.abs(pz-box.z)<box.d/2+1.4))continue;
+                return Gt(px,py,pz);
+            }
+            return null;
+        }
+        const outdoorLoot=Ke.map((site,index)=>openGround({x:site.x+1.3,z:site.z+.8},index*2.39996)).filter(Boolean);
         function startBus(){
             fn.resetPractice();for(let slot=0;slot<ye.length;slot++)ye[slot]={name:"Empty",ammo:0};H=0;ee=true;$=false;P=W=D=B=Z=0;oe.cool=0;oe.model.userData.equip(null);
             N="flight";busTime=0;staging.visible=false;stagingBoxes.forEach(box=>box.gone=true);I=routeAngle;z=-.30;A=false;Ve=false;Be=false;at=0;
@@ -9094,15 +9105,15 @@ void main() {
             if(bot.deploy==="drop"||bot.deploy==="glide"){
                 const target=bot.landing, dx=target.x-bot.p.x,dz=target.z-bot.p.z,dist=Math.hypot(dx,dz),height=bot.p.y-m(bot.p.x,bot.p.z);
                 if(height<23||dist>Math.max(8,height*0.9))bot.deploy="glide";
-                const speed=bot.deploy==="glide"?15:12, move=Gt(dx,0,dz).clampLength(0,Math.min(speed,dist/step));
-                bot.v.y=bot.deploy==="glide"?-5:-19;Ui(bot,move,step);if(dist>1)bot.model.rotation.y=Math.atan2(dx,dz);bot.model.userData.equip(null);bot.model.userData.pose(x,bot.deploy==="drop"?"freefall":"glide",1,{});
+                const speed=bot.deploy==="glide"?17:13, move=Gt(dx,0,dz).clampLength(0,Math.min(speed,dist/step));
+                bot.v.y=bot.deploy==="glide"?(dist>12&&height<25?-1.5:-5):-19;Ui(bot,move,step);if(dist>1)bot.model.rotation.y=Math.atan2(dx,dz);bot.model.userData.equip(null);bot.model.userData.pose(x,bot.deploy==="drop"?"freefall":"glide",1,{});
                 if(bot.on){bot.deploy="land";bot.model.userData.equip("Tool");}
             }
         }
         for(let index=0;index<be.length;index++){
             const bot=be[index];if(bot.boss){bot.deploy="land";bot.model.visible=false;continue;}
             bot.deploy="warmup";const angle=index*2.39996,radius=index?4+index%4*2:0;bot.p.set(stagingX+Math.cos(angle)*radius,stagingY,stagingZ+Math.sin(angle)*radius);bot.on=true;bot.model.userData.equip("Tool");
-            if(index){const target=Ke[Math.floor(Math.random()*Ke.length)]||{x:0,z:35};bot.landing={x:Ju(target.x+(Math.random()-.5)*12,-115,115),z:Ju(target.z+(Math.random()-.5)*12,-115,115)};bot.jumpAt=Ju((135-bot.landing.x*routeX-bot.landing.z*routeZ)/13.5+(Math.random()-.5)*3,2,19);}
+            if(index){const target=outdoorLoot[(index-1)%outdoorLoot.length]||{x:0,z:35};const landing=openGround({x:target.x+Math.cos(angle)*5,z:target.z+Math.sin(angle)*5},angle)||target;bot.landing={x:landing.x,z:landing.z};bot.jumpAt=Ju((135-bot.landing.x*routeX-bot.landing.z*routeZ)/13.5+(Math.random()-.5)*3,2,19);}
         }
         await progress(70,"PARTICIPANTS AND WAITING ISLAND READY");
         let de = ["You", "Tide", "Lumen", "Juno", "Ember", "Lark", "Argo", "Violet", "Delta", "Nova", "Sparrow", "Rush", "Atlas", "Orbit", "Flint", "Rune", "Jet", "Blitz"];
@@ -9170,7 +9181,7 @@ void main() {
             if(entity===oe){for(const [index,item] of ye.entries())if(item.name!=="Empty")J({...item},entity.p.clone().add(Gt(index*.45,0,0)));return;}
             const kit=Ja.find(item=>item.name===entity.weapon);if(kit)J({...kit,tier:0,ammo:entity.mag,reserve:entity.reserve},entity.p);
         }
-        function vn(O, _e, ue) { if(N==="warmup"||O.deploy!=="land")return; let pe = Math.min(O.hp + O.shield, _e); O.hp -= Math.max(0, _e - O.shield), O.shield = Math.max(0, O.shield - _e); let Fe = O.p.clone().add(Gt(0, 1.15, 0)); h.hit(Fe, O.hp <= 0 ? "elimination" : O.shield > 0 ? "shield" : "hit"), O === oe && (ls = null, k = .45, ue && (ls = Math.atan2(ue.p.x - ae.x, ae.z - ue.p.z))), ue === oe && (Ge.damage += pe, se = "\xD7", cs.push({ point: Fe, amount: pe, until: x + .7, shield: O.shield > 0 }), ve = .38, O.hp <= 0 && Ge.kills++), O.hp <= 0 && (O.model.visible = O.shadow.visible = !1, re.push({ until: x + 4, text: ue ? ue.name + " eliminated " + O.name : O.name + " lost to the storm" }), dropCombatLoot(O), O.boss ? j("Warden down \xB7 Keycard dropped") : ue === oe && j("Elimination  +50 XP")); }
+        function vn(O, _e, ue) { if(N==="warmup"||O.deploy!=="land"||O.hp<=0)return; let pe = Math.min(O.hp + O.shield, _e); O.hp -= Math.max(0, _e - O.shield), O.shield = Math.max(0, O.shield - _e); let Fe = O.p.clone().add(Gt(0, 1.15, 0)); h.hit(Fe, O.hp <= 0 ? "elimination" : O.shield > 0 ? "shield" : "hit"), O === oe && (ls = null, k = .45, ue && (ls = Math.atan2(ue.p.x - ae.x, ae.z - ue.p.z))), ue === oe && (Ge.damage += pe, se = "\xD7", cs.push({ point: Fe, amount: pe, until: x + .7, shield: O.shield > 0 }), ve = .38, O.hp <= 0 && Ge.kills++), O.hp <= 0 && (O.model.visible = O.shadow.visible = !1, re.push({ until: x + 4, text: ue ? ue.name + " eliminated " + O.name : O.name + " lost to the storm" }), dropCombatLoot(O), O.boss ? j("Warden down \xB7 Keycard dropped") : ue === oe && j("Elimination  +50 XP")); }
         function Ui(O, _e, ue) { let pe = O.p, Fe = pe.clone(), we = 1 - Math.exp(-ue * (O.on ? 15 : 6)); O.v.x += (_e.x - O.v.x) * we, O.v.z += (_e.z - O.v.z) * we, O.v.y = Math.max(-32, O.v.y - 22 * ue); let ze = _.filter(je => !je.gone && Math.abs(pe.x - je.x) < je.w / 2 + 1 && Math.abs(pe.z - je.z) < je.d / 2 + 1); function nt(je) { return Math.abs(pe.x - je.x) < je.w / 2 + .31 && Math.abs(pe.z - je.z) < je.d / 2 + .31; } for (let je of ["x", "z"])
             pe[je] = Ju(pe[je] + O.v[je] * ue, -156, 156), ze.some(yn => nt(yn) && yn.y + yn.h / 2 > pe.y + .42 && yn.y - yn.h / 2 < pe.y + 1.85) && (pe[je] = Fe[je], O !== oe && O.on && (O.v.y = 6)); let Le = Math.max(-.74, m(pe.x, pe.z)); for (let je of ze)
             nt(je) && (je.y + je.h / 2 <= pe.y + .42 && (Le = Math.max(Le, je.y + je.h / 2)), je.y - je.h / 2 >= pe.y + 1.85 && pe.y + 1.85 + O.v.y * ue > je.y - je.h / 2 && (O.v.y = 0)); return pe.y += O.v.y * ue, O.on = pe.y <= Le, O.on && (pe.y = Le, O.v.y = 0), Rl(pe, Fe); }
@@ -9180,9 +9191,8 @@ void main() {
         function j(O) { Kr = O, Zr = x + 2.4; }
         function J(O, _e) { let ue = O.name === "Keycard", pe = oe.model.userData.prop(O.name) || new tt(sc, q[ue ? 3 : O.tier || 0]); pe.visible = !0, pe.position.copy(_e), pe.userData.base = Math.max(.1, _e.y + .58), !O.clip && !ue && pe.scale.setScalar(1.45), O.clip && (O.ammo = Math.max(0, Math.min(O.clip, O.ammo || 0)), O.reserve = Math.max(0, Math.min(reserveLimit, O.reserve ?? O.clip))), Gn.push({ mesh: pe, item: O }), l.add(pe); }
         // Place a small selection of discoverable floor loot beside existing world caches.
-        for (let index=0; index<Ke.length; index++) {
-            const site=Ke[index];
-            const point=Gt(site.x+1.3, site.y, site.z+.8);
+        for (let index=0; index<outdoorLoot.length; index++) {
+            const point=outdoorLoot[index];
             J(weaponLoot(Ja[index%Ja.length], index%6===0?1:0),point);
         }
         // Local obstacle avoidance for unarmed loot-seekers. Replan on a short cadence.
@@ -9198,15 +9208,21 @@ void main() {
             if(bot.weapon&&(bot.mag>0||bot.reserve>0))return true;
             if(bot.weapon){bot.weapon=null;bot.mag=bot.reserve=0;bot.model.userData.equip("Tool");}
             let target=null,cache=null,best=Infinity;
-            for(const entry of Gn){if(!entry.item.clip||entry.item.ammo+entry.item.reserve<=0)continue;const dist=entry.mesh.position.distanceTo(bot.p);if(dist<best){best=dist;target=entry;}}
-            if(!target||best>24){for(const box of Ce){if(!box.visible||box.userData.vault||box.userData.airdrop)continue;const dist=box.position.distanceTo(bot.p);if(dist<best){best=dist;cache=box;target=null;}}}
-            const point=target?.mesh.position||cache?.position;
+            for(const entry of Gn){if(!entry.item.clip||entry.item.ammo+entry.item.reserve<=0||bot.lootIgnore?.get(entry.mesh)>x)continue;const dist=entry.mesh.position.distanceTo(bot.p),score=dist+Math.abs(entry.mesh.position.y-bot.p.y)*2;if(score<best){best=score;target=entry;}}
+            if(!target||best>24){for(const box of Ce){if(!box.visible||box.userData.vault||box.userData.airdrop||bot.lootIgnore?.get(box)>x)continue;const dist=box.position.distanceTo(bot.p),score=dist+Math.abs(box.position.y-bot.p.y)*2;if(score<best){best=score;cache=box;target=null;}}}
+            let object=target?.mesh||cache,point=object?.position;
+            if(object!==bot.lootTarget){bot.lootTarget=object;bot.lootSince=x;bot.lootBest=Infinity;}
+            if(point){const distance=point.distanceTo(bot.p);if(distance<bot.lootBest-.4){bot.lootBest=distance;bot.lootSince=x;}if(x-bot.lootSince>4){(bot.lootIgnore??=new WeakMap()).set(object,x+15);bot.lootTarget=null;point=null;target=null;cache=null;}}
             const origin=bot.p.clone().add(Gt(0,1.1,0));
-            if(point&&best<2.8){const direction=point.clone().sub(origin),range=direction.length();const obstruction=range>0.01&&li(origin,direction.normalize(),range).hit;if(!obstruction){
+            if(point&&point.distanceTo(bot.p)<2.8){const direction=point.clone().sub(origin),range=direction.length();const obstruction=range>0.01&&li(origin,direction.normalize(),range).hit;if(!obstruction){
                 if(target){const item=target.item;Gn.splice(Gn.indexOf(target),1);l.remove(target.mesh);bot.weapon=item.name;bot.mag=item.ammo;bot.reserve=item.reserve;bot.loadoutVersion++;bot.brain=0;bot.model.userData.equip(item.name);return true;}
                 cache.visible=false;const base=cache.position.clone().add(Gt(.75,-.35,0));J(weaponLoot(Ja[Math.floor(Math.random()*Ja.length)],1),base);J({name:"Shield",ammo:1,tier:0},base.clone().add(Gt(-1.5,0,0)));
             }}
-            const storm=ot>0&&Math.hypot(bot.p.x-Q,bot.p.z-le)>Math.max(2,fe*.85),goal=storm?Gt(Q,bot.p.y,le):point||Gt(Q,bot.p.y,le),direction=goal.clone().sub(bot.p);direction.y=0;direction.clampLength(0,5);steerLoot(bot,direction,step);Ui(bot,direction,step);if(direction.lengthSq()>.01)bot.model.rotation.y=Math.atan2(direction.x,direction.z);bot.model.userData.pose(x,bot.on?"run":"jump",Math.min(1,Math.hypot(bot.v.x,bot.v.z)/6),{});return false;
+            const storm=ot>0&&Math.hypot(bot.p.x-Q,bot.p.z-le)>Math.max(2,fe*.85);
+            if(!point&&(!bot.lootRoam||bot.lootRoam.distanceTo(bot.p)<3||bot.lootRoamUntil<x)){const angle=Math.random()*Math.PI*2;bot.lootRoam=openGround({x:bot.p.x+Math.cos(angle)*16,z:bot.p.z+Math.sin(angle)*16},angle)||Gt(Q,bot.p.y,le);bot.lootRoamUntil=x+5;}
+            const goal=storm?Gt(Q,bot.p.y,le):point||bot.lootRoam,direction=goal.clone().sub(bot.p);direction.y=0;
+            if(direction.lengthSq()>.04)direction.normalize().multiplyScalar(storm?7:5);else if(point)direction.set(Math.cos(x),0,Math.sin(x)).multiplyScalar(3);
+            steerLoot(bot,direction,step);Ui(bot,direction,step);if(direction.lengthSq()>.01)bot.model.rotation.y=Math.atan2(direction.x,direction.z);bot.model.userData.pose(x,bot.on?"run":"jump",Math.min(1,Math.hypot(bot.v.x,bot.v.z)/6),{});return false;
         }
         function X() { let O = Gn.find(pe => pe.item.name === "Keycard" && pe.mesh.position.distanceTo(ae) < 3); if (O)
             return { ...O, label: "Pick up keycard" }; if (!Oe.gone && Oe.mesh.position.distanceTo(ae) < 3.5)

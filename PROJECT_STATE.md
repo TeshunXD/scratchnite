@@ -1,3 +1,3 @@
-# Webnite — Operation Next Generation
+# Webnite — Next 07 AI hotfix
 
-Next 06 follows Next 05 (82a5b71). Added tactical map zoom (1–3x), pointer-anchored scrolling, primary/middle drag panning, accurate inverse-transformed waypoint placement, controller map cursor/pan/zoom, and viewport reset when closing the map. Map and gameplay inputs remain isolated on close. Next 05 provided temporary waiting-island weapons, practice building with departure reset, and local steering for unarmed bots. Cache version next-06. Tested game.js blob fbc51406da79aa5c0c68b1ab05b782e78864434e.
+User reported broken AI after Next 06. Reproduced bots stuck on roofs/structures and pursuing unreachable loot. Added open-ground landing and floor loot location selection, adjusted glider descent/steering, target progress tracking with temporary blocked-loot rejection, roaming fallback, and guards against attacking/dealing damage to already eliminated contestants. No change to player ammo, map, controls, or save keys. Tested game.js blob 012d19feaea3603f91d68de1db13ba95c01959e4. Cache next-07.

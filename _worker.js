@@ -1,8 +1,8 @@
 const shell = `<!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Webnite</title>
-<link rel="stylesheet" href="/game.css?v=next-06">
-<script defer src="/game.js?v=next-06"></script></head>
+<link rel="stylesheet" href="/game.css?v=next-07">
+<script defer src="/game.js?v=next-07"></script></head>
 <body><div id="ui"></div><div id="hud"></div></body></html>`
 
 export default {
