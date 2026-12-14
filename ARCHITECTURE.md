@@ -1,3 +1,9 @@
+## Operation Ascension · Next 08
+
+Worker loads src/navigation.js before game.js. A match-scoped collider index supports bounded A* with direct-path checks, per-tick search budget, waypoint smoothing and progress recovery. Simulation owns movement. Spectating keeps the round alive, locks placement on elimination and offers Enter or gamepad south to finish, arrows or bumpers to switch. Final ring contracts to zero to prevent indefinite draws.
+
+---
+
 # Architecture
 
 Cloudflare Pages `_worker.js` serves the HTML shell for `/` and `/play` and delegates asset routes to `env.ASSETS`. `game.js` bundles Three.js, UI, procedural articulated characters, fixed 60 Hz simulation, collision, combat and AI. `game.css` styles the interface. The existing shared character builder now exposes the visible weapon muzzle in world coordinates, and includes a distinct freefall pose. Damage still uses the established collision ray; visual muzzle origins do not change hit rules. Map inputs are isolated during close. Setup milestone loading and local save migration retained. No backend or paid infrastructure.

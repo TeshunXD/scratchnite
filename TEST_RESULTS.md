@@ -1,3 +1,12 @@
+## Operation Ascension · Next 08
+
+Run with Python Playwright and CHROME pointing to Chromium. No physical controller test.
+- python tests/ai.py ran seeds 7, 31 and 97 in both modes with player health restored. Next 07 and 08 each saw 15/15 bots land and obtain gear in every run. Next 08 recorded 198–239 shots and 95–107 hits per run. Zero eight-second unarmed stalls. Build seed 7 had one depleted survivor at 65s. In a 90s rerun neither depleted bot recovered before elimination.
+- python tests/ai.py --natural --seconds 300 --seeds 7 --sizes 4 resolved at 107s and 123s, placements 2 and 3. Each run observed a depleted bot rearm. Simulation skips rendering.
+- python tests/render.py runs an instrumented Worker shell with real WebGL2 SwiftShader at 640×360. Fixed ticks run in batches between captured frames. Observer camera samples armed bots before spectator mode. Saw warmup, bus, drop, land, active bots, spectator and results without page errors. Sampled 34–281 draw calls and 410762–531040 triangles. A 60s batch took 896ms of simulation wall time. GPU performance and 1080p remain unmeasured. An earlier scope error found by tests was fixed before promotion. Controlled victory, replay, live browser and controller regressions remain pending.
+
+---
+
 # Next 07 AI regression
 
 - Node syntax check: passed.

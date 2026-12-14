@@ -1,3 +1,9 @@
+## Operation Ascension · Next 08
+
+Next 08 adds local route planning for loot and storm movement, spectator follow with obstruction probes, and reproducible tests. Full multi-level pathfinding and imported character rigs remain pending.
+
+---
+
 # Feature status
 
 - Next 01–06: Webnite branding, recoverable loading, shared randomized deployment, freefall/glide, practice island, finite weapon ammo, AI looting, map zoom/pan, controller input isolation.
