@@ -1,0 +1,11 @@
+/* Connection uses the existing blue lobby drawer, with an explicit offline fallback. */
+#webnite-connection{display:flex;flex-direction:column;gap:.7rem;min-width:0;margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid #ffffff38}
+#webnite-connection .connection-title{font-size:1.05rem;color:#c4eaff;letter-spacing:.05em;margin:0}
+#webnite-connection .connection-section{display:flex;flex-direction:column;gap:.4rem;background:#0922446b;padding:.7rem;border-radius:5px}
+#webnite-connection .connection-section h3{font-size:.85rem;margin:.1rem 0}
+#webnite-connection .connection-player{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem;padding:.35rem 0;border-bottom:1px solid #ffffff12}
+#webnite-connection .connection-player>div{flex:1 1 100px;min-width:0;overflow-wrap:anywhere}
+#webnite-connection small{display:block;font-size:.73rem;line-height:1.4;white-space:normal}
+#webnite-connection .connection-button{width:auto;min-height:32px;padding:.3rem .5rem;font-size:.75rem;white-space:normal}
+#webnite-connection input{width:100%;min-width:0;box-sizing:border-box;padding:.55rem}
+#webnite-connection .connection-message{padding:.55rem;background:#04172d;color:#f9e1a4;font-size:.8rem;line-height:1.4;overflow-wrap:anywhere}
