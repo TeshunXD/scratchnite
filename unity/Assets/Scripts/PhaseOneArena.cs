@@ -31,8 +31,8 @@ public sealed class PhaseOneArena : MonoBehaviour {
             new GameObject("Webnite Phase One").AddComponent<PhaseOneArena>();
     }
     Material Mat(Color c) {
-        var shader=Shader.Find("Standard");
-        var m=new Material(shader); m.color=c; m.SetFloat("_Glossiness",.06f); m.enableInstancing=true; return m;
+        var template=Resources.Load<Material>("PhaseOneStandard");
+        var m=template!=null?new Material(template):new Material(Shader.Find("Standard")); m.color=c; m.SetFloat("_Glossiness",.06f); m.enableInstancing=true; return m;
     }
     GameObject Box(string name,Vector3 pos,Vector3 scale,Material m) {
         var go=GameObject.CreatePrimitive(PrimitiveType.Cube); go.name=name;
