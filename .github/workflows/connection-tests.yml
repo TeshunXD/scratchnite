@@ -1,0 +1,28 @@
+name: Connection regression tests
+on:
+  push:
+    branches:
+      - 'connection/rebuild-01'
+    paths:
+      - 'connection/**'
+      - 'src/connection.js'
+      - '_worker.js'
+      - 'game.js'
+      - '.github/workflows/connection-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  social:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check game.js && node --check src/connection.js && node --check connection/worker.mjs && node --input-type=module --check < _worker.js
+      - run: npm install --omit=dev --ignore-scripts --no-audit --no-fund
+        working-directory: connection
+      - run: npm test
+        working-directory: connection
