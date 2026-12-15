@@ -1,31 +1,17 @@
-# Operation CONNECTION — Pages integration
+# Operation CONNECTION — prebundled Pages integration
 
-Replacement implementation based on Next 11, after the original uncommitted Work session was inaccessible.
+Webnite uses its existing Cloudflare Pages application. The root _worker.js is a self-contained, generated deployment bundle: no npm install or Cloudflare build command is required. The maintained source is connection/pages-worker.mjs, and connection/build-pages.mjs regenerates dist/_worker.js with bundled passkey dependencies. Copy the verified output to root _worker.js for zero-build deployments. Never edit the minified bundle by hand.
 
-## What changed
+## Existing dashboard configuration
 
-The existing Webnite Pages application now serves its own account API from the advanced-mode _worker.js. No standalone Worker is needed for accounts, friends or parties. The owner created D1 database webnite-connection and reported binding it to Pages as DB. The production origin is pinned to https://webnite.pages.dev; other origins are rejected unless APP_ORIGIN is explicitly configured for local development.
+Keep Webnite's existing production branch, root directory and root build output. Leave the build command blank if using the committed root bundle. Bind D1 as DB to webnite-connection in the production environment. No separate Worker is needed. The first authorized-origin API request creates the additive database schema; existing accounts are preserved. Preview origins fail closed by default. No secrets are committed. The Worker only serves the game shell, allowed game assets, and the connection API.
 
-The first request to the account API initializes the versioned additive schema in one D1 batch. Existing account records are not deleted. Ordinary requests check the schema marker.
+## Verification
 
-The Pages build bundles SimpleWebAuthn into dist/_worker.js and copies the existing game assets to dist; server source, dependencies, tests and migration SQL are not copied as public assets.
+GitHub Actions run 49548493240 passed seven SQLite tests and the local Pages/D1 startup, initialization and endpoint tests. Run 49549519327 also passed real Chromium virtual-authenticator account registration, logout/login, two independent accounts exchanging friend requests, Duos party invitation/acceptance and readiness, and the actual Webnite lobby social drawer. The exact SHA-256 of the tested deployment bundle is 7069156059a91ae69ef17d50a14e187582fac4a110c373312ceb7084d97313ec.
 
-## Cloudflare Pages dashboard
+Verify live /api/connection/status returns available:true and onlineMatches:false. The live site, actual physical passkeys and physical controller navigation have not been verified. Passkey loss has no account recovery yet. Online accounts/friends/parties are an initial release, not a full online battle royale. WebSockets, multiplayer match rooms, authoritative simulation, cross-device progression and expanded abuse prevention remain unfinished.
 
-Keep the existing Pages project and existing production branch. After QA and promotion, under Settings > Builds & deployments, set:
-- Root directory: repository root (blank)
-- Build command: npm --prefix connection install --include=dev --no-audit --no-fund && npm --prefix connection run build:pages
-- Build output directory: dist
-- Production binding: DB = webnite-connection
+## Development
 
-Use Node 22 or later if the Pages builder's default is older. Under Functions runtime settings enable nodejs_compat if required by the runtime bundle. Do not deploy the legacy standalone Worker configuration. Do not enable the DB binding for untrusted preview branches. Do not add a custom APP_ORIGIN in production.
-
-Verify the deployment's /api/connection/status returns available:true and onlineMatches:false, then perform actual passkey registration and authentication and a two-account friend/party test. Keep the previous production deployment available for rollback.
-
-## Tests
-
-GitHub Actions run 49545863859 passed all six previous SQLite regression tests and JavaScript syntax checks. GitHub Actions run 49548493240 passed all seven tests, bundling, actual local Wrangler Pages/D1 runtime startup, schema initialization, registration-options generation, asset delivery and unauthorized API checks. An additional Chromium virtual-authenticator integration suite has been added; inspect the latest workflow result before release. Browser passkey verification and actual production access must be verified independently.
-
-## Limitations
-
-Account and friend/party services only. Passkey account recovery, spam/abuse hardening, browser and controller UI QA, WebSockets, Durable Object matchmaking, authoritative synchronized online gameplay, cross-device progression and production verification remain unfinished. Polling is not real-time gameplay. The previous standalone Worker configuration is retained solely for reference/local tooling; the Pages path is now preferred.
+Node 22+, npm --prefix connection install --include=dev, npm --prefix connection test, npm --prefix connection run build:pages. Use Wrangler Pages dev with a local D1 binding and APP_ORIGIN=http://localhost:8790 for virtual passkey tests. Production uses https://webnite.pages.dev. Standalone Worker config is retained for reference only. Keep all previous production deployments available for rollback.
