@@ -1,3 +1,7 @@
+## Operation Ascension · Next 11
+
+Check Kestrel movement and visibility on hardware, especially tight interiors, foot contact on stairs, low quality settings and modern slides. Profile dynamic shadow cost before increasing scene complexity. Expand traversal and indoor props next.
+
 ## Operation Ascension · Next 10
 
 Evaluate a wider range of interiors, ammo recovery in the closing ring, and the shared character art upgrade. Physical controller and dedicated GPU checks remain open.

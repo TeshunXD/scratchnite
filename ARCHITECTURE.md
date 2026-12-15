@@ -1,3 +1,7 @@
+## Operation Ascension · Next 11
+
+Ya builds indexed contoured gear and a weighted suit with separate bot detail. Local velocity drives a two-segment leg solve. movePlayer handles buffered jumps, post-edge grace and momentum. chaseCamera expands collision boxes around the lens and damps extension. A 1024-square shadow map tracks the camera on a grid at quality 0.9 and up. The instanced launch deck and its temporary collision boxes leave on departure.
+
 ## Operation Ascension · Next 10
 
 Each regular bot can carry one actual world pickup as a spare. It leaves the loot list on collection and returns on elimination if unused. Switching consumes the spare and refreshes the AI loadout. The navigation planner now handles zero horizontal velocity for vertical goals.

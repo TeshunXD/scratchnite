@@ -1,3 +1,7 @@
+## Operation Ascension · Next 11
+
+The stylized helmeted suit is generated from authored mesh sections. No external character pack or facial animation. Step placement follows a local plane without terrain probes per foot. Dedicated GPU frame rate, physical gamepads, all interiors and modern traversal remain unverified. Captures use stepped simulation and include an inspection camera.
+
 ## Operation Ascension · Next 10
 
 Two of eleven Solo depletion episodes ended in death. Two of six Squad episodes ended in death. Seeded observations do not establish population rates. The observer camera sometimes intersects scenery. Next 09 hardware and visual limitations still apply.

@@ -1,3 +1,7 @@
+## Operation Ascension · Next 11
+
+Run WEBNITE_MOTION=1 python tests/render.py alongside normal render and AI checks. WEBNITE_CAPTURE=/tmp/frames python tests/render.py saves a 20 Hz sequence from fixed simulation steps. Set CHROME to the executable if it differs from /tmp/chromium. Run python tests/live.py after rollout.
+
 ## Operation Ascension · Next 10
 
 Include node tests/backup.cjs in the existing regression suite. Track separate depletion episodes per bot and report survival time.

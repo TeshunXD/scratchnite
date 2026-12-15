@@ -1,3 +1,7 @@
+## Operation Ascension · Next 11
+
+Next 11 gameplay 44867e37f0705dde347cc8fe7692154b80a990d9, parent ffbf5c27f1e9a3bf6f37351f02e5b384e3263ca5. Both branches advanced. Modified game.js, _worker.js and tests/render.py. Added tests/live.py in the documentation checkpoint. Revert the gameplay commit to roll back. Worker serves / and /play with next-11 query strings.
+
 ## Operation Ascension · Next 10
 
 Gameplay 8065bf6cc3c7998cd7373ecbac64f2c012628d04 on ascension/next-10, parent 91f5b647191f6fd8c572bc9fe1300870e3a01b00. Both branches advanced. Changed _worker.js, game.js, src/navigation.js, tests/ai.py, tests/stairs.cjs and tests/backup.cjs. Revert the gameplay commit for rollback.

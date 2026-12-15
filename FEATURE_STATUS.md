@@ -1,3 +1,7 @@
+## Operation Ascension · Next 11
+
+Kestrel replaces the previous shared pilot mesh. New equipment details, gait, landing compression, air poses, crouch camera, movement response, deck, building facades, vegetation, layered sky, water glints and directional shadows are active.
+
 ## Operation Ascension · Next 10
 
 Bots scan for spares in passing after 20 seconds of ground play and can make short detours when low. Depletion tests distinguish death, recovery and survival without gear.

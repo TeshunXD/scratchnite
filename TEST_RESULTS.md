@@ -1,3 +1,9 @@
+## Operation Ascension · Next 11
+
+Passed python tests/live.py after rollout. Both routes and five assets matched the checkout. Chromium rendered the waiting island from the unmodified responses fetched via curl. WEBNITE_CAPTURE produced 90 stepped frames.
+Passed node --check game.js, node tests/backup.cjs and node tests/stairs.cjs. Python tests/ai.py --seconds 90 had all 90 bots acquire gear with zero recorded stationary unarmed stalls. The --natural --seconds 300 --seeds 7 --sizes 4 runs both resolved and all 30 bots acquired gear.
+Chromium SwiftShader passed python tests/render.py including replay, controller simulation, controlled victory and return to lobby. WEBNITE_MOTION=1 passed acceleration, braking, crouch, airborne momentum, buffered jump and camera retraction/extension. First sampled waiting-island main pass reported 165 calls vs 186 on Next 10. Shadow pass costs are additional. No hardware FPS claim.
+
 ## Operation Ascension · Next 10
 
 Passed node tests/backup.cjs (mocked visibility, collection, drop and switch) and node tests/stairs.cjs (including aligned vertical goal).
