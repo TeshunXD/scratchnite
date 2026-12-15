@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 
-const origin='http://127.0.0.1:8790';
-const browser=await chromium.launch({headless:true,args:['--no-sandbox','--ignore-gpu-blocklist','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const origin='http://localhost:8790';
+const browser=await chromium.launch({headless:true,channel:'chromium',args:['--no-sandbox','--ignore-gpu-blocklist','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 async function player(username){
   const context=await browser.newContext();
   const page=await context.newPage();
@@ -15,7 +15,7 @@ async function player(username){
   await page.goto(origin+'/connection-test-host');
   await page.getByPlaceholder('Your username').fill(username);
   await page.getByRole('button',{name:'Create account',exact:true}).click();
-  await page.getByText('Signed in',{exact:true}).waitFor();
+  await page.getByText('Signed in',{exact:true}).waitFor().catch(async error=>{console.log('Browser state:',await page.locator('#host').innerText());throw error;});
   const cookie=(await context.cookies()).find(c=>c.name==='__Host-webnite_session');
   assert(cookie&&cookie.httpOnly&&cookie.secure);
   assert.equal((await cdp.send('WebAuthn.getCredentials',{authenticatorId})).credentials.length,1);
