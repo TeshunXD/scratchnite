@@ -1,0 +1,58 @@
+name: Babylon vs Godot browser capture
+on:
+  push:
+    branches: [engine-comparison]
+    paths: ['engine-demo/**', '.github/workflows/engine-comparison.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    if: github.ref == 'refs/heads/engine-comparison'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: engine-demo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Babylon and capture tools
+        run: |
+          npm install --no-save babylonjs@7 playwright@1.51.1
+          cp node_modules/babylonjs/babylon.js .
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y ffmpeg
+      - name: Download Godot and web templates
+        run: |
+          set -eux
+          version=4.4.1-stable
+          base=https://github.com/godotengine/godot-builds/releases/download/$version
+          curl -fL --retry 3 "$base/Godot_v${version}_linux.x86_64.zip" -o /tmp/godot.zip
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          chmod +x /tmp/godot/Godot*
+          curl -fL --retry 3 "$base/Godot_v${version}_export_templates.tpz" -o /tmp/templates.tpz
+          unzip -q /tmp/templates.tpz 'templates/web*' -d /tmp/godot
+          mkdir -p ~/.local/share/godot/export_templates/4.4.1.stable
+          cp /tmp/godot/templates/web* ~/.local/share/godot/export_templates/4.4.1.stable/
+          mkdir -p godot-web
+          /tmp/godot/Godot_v${version}_linux.x86_64 --headless --path godot --editor --import --quit
+          /tmp/godot/Godot_v${version}_linux.x86_64 --headless --path godot --export-release Web "$(pwd)/godot-web/index.html"
+          test -f godot-web/index.wasm
+      - name: Capture actual browser renders
+        run: |
+          python3 -m http.server 8080 > /tmp/engine-server.log 2>&1 &
+          node capture.cjs
+      - name: Assemble synchronized comparison
+        run: |
+          mkdir -p output/babylon output/godot
+          ffmpeg -hide_banner -y -framerate 24 -i frames/babylon/%04d.png -framerate 24 -i frames/godot/%04d.png -filter_complex '[0:v][1:v]hstack=inputs=2,scale=1920:540[v]' -map '[v]' -c:v libx264 -preset fast -crf 19 -pix_fmt yuv420p -movflags +faststart output/comparison.mp4
+          cp index.html demo.js scene.json babylon.js output/babylon/
+          cp -r godot-web/. output/godot/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engine-comparison
+          path: engine-demo/output
+          if-no-files-found: error
