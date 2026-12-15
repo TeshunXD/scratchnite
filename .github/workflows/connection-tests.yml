@@ -28,6 +28,9 @@ jobs:
         working-directory: connection
       - run: npm run build:pages
         working-directory: connection
+      - name: Prepare self-contained Pages worker
+        run: |
+          node --input-type=module -e "import {readFileSync} from 'node:fs'; import {createHash} from 'node:crypto'; const b=readFileSync('dist/_worker.js'); console.log('WEBNITE_BUNDLE_HASH:'+createHash('sha256').update(b).digest('hex')); const s=b.toString('base64'); for(let i=0;i<s.length;i+=8000) console.log('WEBNITE_BUNDLE_PART:'+s.slice(i,i+8000));"
       - name: Install Chromium test browser
         working-directory: connection
         run: |
@@ -36,18 +39,18 @@ jobs:
       - name: Local Pages Worker with D1
         run: |
           set -eu
-          CI=true connection/node_modules/.bin/wrangler pages dev dist --ip 127.0.0.1 --port 8790 --compatibility-date 2026-12-01 --compatibility-flag nodejs_compat --d1 DB=41524e9d-e448-4cfd-a096-8a4dcf6ad27e --binding APP_ORIGIN=http://127.0.0.1:8790 > /tmp/webnite-pages.log 2>&1 &
+          CI=true connection/node_modules/.bin/wrangler pages dev dist --ip 127.0.0.1 --port 8790 --compatibility-date 2026-12-01 --compatibility-flag nodejs_compat --d1 DB=41524e9d-e448-4cfd-a096-8a4dcf6ad27e --binding APP_ORIGIN=http://localhost:8790 > /tmp/webnite-pages.log 2>&1 &
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true; cat /tmp/webnite-pages.log' EXIT
           for i in $(seq 1 45); do
-            if curl -fsS http://127.0.0.1:8790/api/connection/status > /tmp/status.json; then break; fi
+            if curl -fsS http://localhost:8790/api/connection/status > /tmp/status.json; then break; fi
             sleep 1
           done
           node -e "const s=require('/tmp/status.json');if(!s.available||s.onlineMatches!==false)process.exit(1)"
-          curl -fsS http://127.0.0.1:8790/ | grep -q 'src/connection.js'
-          curl -fsS http://127.0.0.1:8790/game.js -o /tmp/game.js
-          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8790/api/connection/state)" = 401
-          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8790/connection/worker.mjs)" = 404
-          curl -fsS -X POST http://127.0.0.1:8790/api/connection/register/options -H 'Origin: http://127.0.0.1:8790' -H 'Content-Type: application/json' -d '{"username":"test_player"}' > /tmp/passkey.json
+          curl -fsS http://localhost:8790/ | grep -q 'src/connection.js'
+          curl -fsS http://localhost:8790/game.js -o /tmp/game.js
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8790/api/connection/state)" = 401
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8790/connection/worker.mjs)" = 404
+          curl -fsS -X POST http://localhost:8790/api/connection/register/options -H 'Origin: http://localhost:8790' -H 'Content-Type: application/json' -d '{"username":"test_player"}' > /tmp/passkey.json
           node -e "const s=require('/tmp/passkey.json');if(!s.challengeId||!s.options.challenge)process.exit(1)"
           node connection/test/browser.mjs
