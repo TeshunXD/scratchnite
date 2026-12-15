@@ -1,0 +1,8 @@
+# WEBNITE Unity Edition — Phase 1
+This is an isolated source prototype, not a replacement for the production site.
+Editor: Unity 6000.6.12f1, with Web Build Support. Use a valid Unity license.
+Open the unity directory as a project in Unity Hub. Select Webnite > Prepare Phase 1, then Play for keyboard/mouse. Select Webnite > Build Browser Prototype for the browser output in Builds/Webnite, or run the included GitHub Actions workflow after configuring license secrets.
+Serve the exported directory over HTTP(S); do not open index.html via file://. The workflow uploads the browser build as an artifact, not to the existing production site.
+Controls: WASD/mouse, Shift sprint, Space jump, R reset, Esc pause, F2 quality. In the browser, standard-mapped controllers use left/right sticks, A/Cross to jump, L3 to sprint, Y/Triangle for quality, Start/Options to pause. Click the game first; browsers may require a controller button press. Native editor controller input is not wired yet.
+The benchmark arena uses procedural primitives and Unity's built-in rendering pipeline. URP, real assets, networking, existing Webnite UI integration and mobile touch controls are subsequent work. Frame caps are requests, not measured results; browser/refresh rate restrictions apply. No paid services or deployment changes are part of this phase.
+Acceptance checks: clean Web build; browser boot; verify WebGPU and WebGL2 fallback; test keyboard and controller; record FPS/frame times for each preset on actual devices; check Cloudflare Pages per-file size limit before deployment. None of these runtime checks have been performed yet.
