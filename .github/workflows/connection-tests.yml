@@ -28,9 +28,8 @@ jobs:
         working-directory: connection
       - run: npm run build:pages
         working-directory: connection
-      - name: Prepare self-contained Pages worker
-        run: |
-          node --input-type=module -e "import {readFileSync} from 'node:fs'; import {createHash} from 'node:crypto'; const b=readFileSync('dist/_worker.js'); console.log('WEBNITE_BUNDLE_HASH:'+createHash('sha256').update(b).digest('hex')); const s=b.toString('base64'); for(let i=0;i<s.length;i+=8000) console.log('WEBNITE_BUNDLE_PART:'+s.slice(i,i+8000));"
+      - name: Verify committed Pages worker matches tested build
+        run: cmp dist/_worker.js _worker.js
       - name: Install Chromium test browser
         working-directory: connection
         run: |
@@ -39,7 +38,7 @@ jobs:
       - name: Local Pages Worker with D1
         run: |
           set -eu
-          CI=true connection/node_modules/.bin/wrangler pages dev dist --ip 127.0.0.1 --port 8790 --compatibility-date 2026-12-01 --compatibility-flag nodejs_compat --d1 DB=41524e9d-e448-4cfd-a096-8a4dcf6ad27e --binding APP_ORIGIN=http://localhost:8790 > /tmp/webnite-pages.log 2>&1 &
+          CI=true connection/node_modules/.bin/wrangler pages dev dist --ip 127.0.0.1 --port 8790 --compatibility-date 2026-12-01 --d1 DB=41524e9d-e448-4cfd-a096-8a4dcf6ad27e --binding APP_ORIGIN=http://localhost:8790 > /tmp/webnite-pages.log 2>&1 &
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true; cat /tmp/webnite-pages.log' EXIT
           for i in $(seq 1 45); do
