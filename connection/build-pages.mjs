@@ -9,7 +9,7 @@ await rm(out,{recursive:true,force:true});
 await mkdir(out,{recursive:true});
 for(const name of ['game.js','game.css','src'])await cp(join(root,name),join(out,name),{recursive:true});
 await build({
-  entryPoints:[join(root,'_worker.js')],
+  entryPoints:[join(root,'connection','pages-worker.mjs')],
   outfile:join(out,'_worker.js'),
   bundle:true,
   format:'esm',
