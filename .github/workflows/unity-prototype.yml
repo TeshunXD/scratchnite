@@ -1,6 +1,9 @@
 name: Unity browser prototype
 on:
   workflow_dispatch:
+  push:
+    branches: [unity-edition]
+    paths: ['unity/**', '.github/workflows/unity-prototype.yml']
 permissions:
   contents: read
 jobs:
@@ -8,9 +11,16 @@ jobs:
     if: github.ref == 'refs/heads/unity-edition'
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:
+      HAS_UNITY_LICENSE: ${{ secrets.UNITY_LICENSE != '' && secrets.UNITY_EMAIL != '' && secrets.UNITY_PASSWORD != '' }}
     steps:
+      - name: Require configured license
+        if: env.HAS_UNITY_LICENSE != 'true'
+        run: echo 'Unity license not configured; build skipped. See unity/README.md.'
       - uses: actions/checkout@v4
+        if: env.HAS_UNITY_LICENSE == 'true'
       - name: Build Unity Web player
+        if: env.HAS_UNITY_LICENSE == 'true'
         uses: game-ci/unity-builder@v4
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
@@ -24,10 +34,12 @@ jobs:
           allowDirtyBuild: true
           versioning: None
       - name: Verify browser files
+        if: env.HAS_UNITY_LICENSE == 'true'
         run: |
           test -n "$(find build -name index.html -print -quit)"
           find build -type f -size +25M -print
       - uses: actions/upload-artifact@v4
+        if: env.HAS_UNITY_LICENSE == 'true'
         with:
           name: webnite-unity-web
           path: build
