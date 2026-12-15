@@ -28,6 +28,11 @@ jobs:
         working-directory: connection
       - run: npm run build:pages
         working-directory: connection
+      - name: Install Chromium test browser
+        working-directory: connection
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.56.1
+          npx playwright install --with-deps chromium
       - name: Local Pages Worker with D1
         run: |
           set -eu
@@ -45,3 +50,4 @@ jobs:
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8790/connection/worker.mjs)" = 404
           curl -fsS -X POST http://127.0.0.1:8790/api/connection/register/options -H 'Origin: http://127.0.0.1:8790' -H 'Content-Type: application/json' -d '{"username":"test_player"}' > /tmp/passkey.json
           node -e "const s=require('/tmp/passkey.json');if(!s.challengeId||!s.options.challenge)process.exit(1)"
+          node connection/test/browser.mjs
